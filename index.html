@@ -1,0 +1,4634 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#000000" name="theme-color"/><meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><title>SGRO · Demonstração acadêmica Corrigido</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172238;font-family:Inter,system-ui,Segoe UI,sans-serif}header{background:#111827;color:white;padding:20px 4%;display:flex;justify-content:space-between;gap:20px;align-items:center}h1,h2,h3,p{margin-top:0}header p{margin:0;color:#cbd5e1}h1 small{background:#2563eb;padding:4px 7px;border-radius:7px;font-size:12px}.actions,.dlg{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:9px;padding:10px 12px;background:#2563eb;color:white;font-weight:750;cursor:pointer}.light{background:#e7edf5;color:#24334a}.danger{background:#ef233c}.ok{background:#16803d}main{width:min(1500px,95%);margin:20px auto}.panel{background:white;border:1px solid #e1e7ef;border-radius:14px;padding:17px;margin-bottom:18px}.toolbar{display:flex;gap:13px;align-items:end}.grow{flex:1}.grow span,.muted{display:block;color:#64748b;font-size:13px}.toolbar input{min-width:170px}label{display:block;font-size:12px;font-weight:800;margin:8px 0 5px}input,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:18px}.stat{background:white;border:1px solid #e1e7ef;border-radius:12px;padding:13px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:#64748b}.tabs{display:flex;gap:7px;margin:14px 0;overflow:auto}.tab{background:#e7edf5;color:#26364d}.tab.active{background:#111827;color:white}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.process{border:1px solid #dce4ee;border-radius:12px;padding:13px;background:#fbfdff}.proc{font-size:21px;font-weight:900}.assigned{font-size:17px;font-weight:750;margin:8px 0}.tag{display:inline-block;padding:4px 7px;border-radius:999px;background:#dcfce7;color:#166534;font-size:11px}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.meta{font-size:11px;color:#64748b;margin-top:6px}.process button{margin-top:9px;padding:7px;font-size:11px}.cols{display:grid;grid-template-columns:1.4fr .6fr;gap:18px}.head{display:flex;justify-content:space-between;gap:10px}.person{display:grid;grid-template-columns:1fr 1.5fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #edf1f5}.skills{font-size:12px;color:#526176}.rowbtn{display:flex;gap:4px}.rowbtn button{padding:6px;font-size:10px}.away{border:1px solid #e4e9f0;border-radius:9px;padding:9px;margin-top:8px}.table{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #e5eaf0;text-align:left;white-space:nowrap}th{background:#f6f8fb}.repeat{background:#fff7ed}.notice{padding:11px;border-radius:9px;margin-bottom:13px;background:#eff6ff;border:1px solid #bfdbfe}.notice.bad{background:#fef2f2;border-color:#fecaca}.notice.ok{background:#f0fdf4;border-color:#bbf7d0}.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.checks label{border:1px solid #dce3ec;border-radius:7px;padding:6px}.checks input{width:auto}.info{background:#f6f8fb;padding:9px;border-radius:8px;margin-top:9px}dialog{border:0;border-radius:14px;width:min(590px,94%);padding:20px;box-shadow:0 25px 80px #0005}dialog::backdrop{background:#0f172a88}.dlg{justify-content:flex-end;margin-top:16px}#logs{max-height:220px;overflow:auto;font-size:12px}.log{padding:6px;border-bottom:1px solid #edf1f5}@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){header,.toolbar,.head{flex-direction:column;align-items:flex-start}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.person{grid-template-columns:1fr}.checks{grid-template-columns:repeat(3,1fr)}}
+.diag{border:1px solid #e3e8ef;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fbfdff}
+.diag strong{display:block;margin-bottom:3px}.diag.ok{background:#f0fdf4;border-color:#bbf7d0}.diag.warn{background:#fff7ed;border-color:#fed7aa}
+.saved-flash{animation:flash .8s ease}@keyframes flash{0%{background:#dcfce7}100%{background:transparent}}
+
+.support-card{display:grid;grid-template-columns:1.2fr 1.7fr auto;gap:12px;align-items:center;border:1px solid #dfe6ef;border-radius:11px;padding:12px;margin-top:9px;background:#fbfdff}
+.support-card.active{background:#f0fdf4;border-color:#bbf7d0}
+.support-card.inactive{background:#f8fafc}
+.support-times{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.support-time{font-size:10px;padding:4px 6px;border-radius:999px;background:#e5e7eb;color:#475569}
+.support-time.on{background:#dcfce7;color:#166534;font-weight:700}
+.support-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.support-actions button{font-size:11px;padding:7px 9px}
+@media(max-width:700px){.support-card{grid-template-columns:1fr}.support-actions{justify-content:flex-start}}
+
+.process-manager{margin-top:10px}
+.add-process-row{display:flex;gap:8px;max-width:520px;margin-bottom:12px}
+.process-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.process-chip{display:flex;align-items:center;gap:7px;border:1px solid #dbe3ed;background:#f8fafc;padding:7px 9px;border-radius:999px;font-size:12px}
+.process-chip b{font-size:13px}
+.process-chip button{padding:4px 7px;font-size:10px;border-radius:999px}
+.process-chip.inactive{opacity:.75;background:#f1f5f9}
+.process-heading{font-size:12px;font-weight:800;color:#64748b;margin-top:10px}
+.print-only{display:none}
+@media(max-width:620px){.add-process-row{flex-direction:column;width:100%}}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body{background:white!important}
+  body *{visibility:hidden!important}
+  #dayViewPanel,#dayViewPanel *{visibility:visible!important}
+  #dayViewPanel{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none;margin:0;padding:0}
+  #dayViewPanel .muted{display:none}
+  .print-only{display:block!important;margin-bottom:12px}
+  .print-only h1{font-size:22px;margin-bottom:4px}
+  .print-only p{font-size:13px}
+  #dayTable th,#dayTable td{font-size:11px;padding:7px}
+}
+
+/* V2.8 — ações da escala organizadas junto ao título */
+.scale-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:6px;
+}
+.scale-title h2{margin-bottom:4px}
+.scale-title .muted{margin-bottom:0}
+.scale-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  align-items:center;
+}
+.scale-actions button{
+  white-space:nowrap;
+}
+@media(max-width:900px){
+  .scale-header{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .scale-actions{
+    justify-content:flex-start;
+  }
+}
+@media(max-width:620px){
+  .scale-actions{
+    display:grid;
+    grid-template-columns:1fr;
+    width:100%;
+  }
+  .scale-actions button{
+    width:100%;
+  }
+}
+
+/* V2.9 — seleção exata de horários dos coringas */
+.support-card{
+  grid-template-columns:1.1fr 1.6fr auto;
+}
+.support-schedule-title{
+  font-size:11px;
+  font-weight:800;
+  color:#64748b;
+  margin-bottom:6px;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.support-stage-buttons{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.support-stage-btn{
+  background:#e7edf5;
+  color:#334155;
+  border:1px solid #d7e0ea;
+  padding:7px 10px;
+  font-size:11px;
+}
+.support-stage-btn.selected{
+  background:#15803d;
+  color:#fff;
+  border-color:#15803d;
+}
+.support-clear{
+  background:#eef2f7!important;
+  color:#334155!important;
+}
+@media(max-width:760px){
+  .support-card{grid-template-columns:1fr}
+}
+
+/* V2.10 — apoio de linha e uso automático de coringas */
+.support-auto{
+  background:#0f172a!important;
+  color:#fff!important;
+}
+.support-auto.on{
+  background:#7c3aed!important;
+}
+.support-note{
+  margin-top:7px;
+  padding:7px 9px;
+  border-radius:8px;
+  background:#f8fafc;
+  font-size:11px;
+  color:#475569;
+}
+.apoio-cell{
+  font-weight:800;
+  color:#7c3aed;
+  background:#f5f3ff;
+}
+.status-support{
+  color:#7c3aed;
+  font-weight:800;
+}
+
+.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+
+
+/* V2.11 — variedade do rodízio */
+.variety-summary{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  gap:9px;
+  margin:12px 0 16px;
+}
+.variety-kpi{
+  border:1px solid #e2e8f0;
+  background:#fbfdff;
+  border-radius:11px;
+  padding:12px;
+}
+.variety-kpi b{display:block;font-size:22px}
+.variety-kpi span{font-size:11px;color:#64748b}
+.variety-chart{display:grid;gap:9px}
+.variety-row{
+  display:grid;
+  grid-template-columns:150px minmax(200px,1fr) minmax(280px,380px);
+  gap:12px;
+  align-items:center;
+  border-bottom:1px solid #edf1f5;
+  padding:9px 0;
+}
+.variety-person b{display:block}
+.variety-person span{font-size:11px;color:#64748b}
+.variety-bar-wrap{
+  height:23px;
+  position:relative;
+  background:#e9eef5;
+  border-radius:999px;
+  overflow:hidden;
+}
+.variety-bar{
+  height:100%;
+  background:linear-gradient(90deg,#2563eb,#16a34a);
+  border-radius:999px;
+}
+.variety-bar-text{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:800;
+  color:#0f172a;
+}
+.variety-info{font-size:12px;color:#334155}
+.variety-seq{font-size:11px;color:#64748b;margin-top:3px}
+.variety-limit{
+  display:inline-block;
+  margin-top:4px;
+  padding:3px 7px;
+  border-radius:999px;
+  background:#fef3c7;
+  color:#92400e;
+  font-size:10px;
+  font-weight:800;
+}
+@media(max-width:900px){
+  .variety-row{grid-template-columns:130px 1fr}
+  .variety-info{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .variety-row{grid-template-columns:1fr}
+  .variety-info{grid-column:auto}
+}
+
+/* V2.11 — ações dos processos */
+.process-chip .delete-process{
+  background:#7f1d1d;
+  color:#fff;
+}
+
+/* V2.11 — tema claro/escuro */
+.theme-toggle{
+  background:#e7edf5;
+  color:#172238;
+  white-space:nowrap;
+}
+body.dark-mode{
+  background:#0b1220;
+  color:#e5edf8;
+}
+body.dark-mode header{
+  background:#060b14;
+}
+body.dark-mode .panel,
+body.dark-mode .stat,
+body.dark-mode dialog{
+  background:#111b2b;
+  color:#e5edf8;
+  border-color:#26364d;
+}
+body.dark-mode .process,
+body.dark-mode .process-chip,
+body.dark-mode .support-card,
+body.dark-mode .diag,
+body.dark-mode .info,
+body.dark-mode .support-note,
+body.dark-mode .variety-kpi{
+  background:#162235;
+  border-color:#2b3b52;
+  color:#e5edf8;
+}
+body.dark-mode .support-card.active,
+body.dark-mode .diag.ok{
+  background:#10281f;
+}
+body.dark-mode .support-card.inactive,
+body.dark-mode .process-chip.inactive{
+  background:#131e2e;
+}
+body.dark-mode .muted,
+body.dark-mode .skills,
+body.dark-mode .meta,
+body.dark-mode .grow span,
+body.dark-mode .variety-person span,
+body.dark-mode .variety-seq,
+body.dark-mode .variety-kpi span,
+body.dark-mode .support-schedule-title{
+  color:#9fb0c6;
+}
+body.dark-mode input,
+body.dark-mode select{
+  background:#0f1928;
+  color:#e5edf8;
+  border-color:#34465f;
+}
+body.dark-mode th{
+  background:#162235;
+  color:#e5edf8;
+}
+body.dark-mode td,
+body.dark-mode th,
+body.dark-mode .person,
+body.dark-mode .variety-row,
+body.dark-mode .log{
+  border-color:#26364d;
+}
+body.dark-mode .light,
+body.dark-mode .tab,
+body.dark-mode .theme-toggle,
+body.dark-mode .support-clear{
+  background:#26364d!important;
+  color:#e5edf8!important;
+}
+body.dark-mode .tab.active{
+  background:#e5edf8!important;
+  color:#111827!important;
+}
+body.dark-mode .repeat{
+  background:#3a2b12;
+}
+body.dark-mode .apoio-cell{
+  background:#2b2145;
+  color:#c4b5fd;
+}
+body.dark-mode .variety-bar-wrap{
+  background:#26364d;
+}
+body.dark-mode .variety-bar-text{
+  color:#eef4fb;
+}
+body.dark-mode .notice{
+  background:#15253c;
+  border-color:#29466b;
+}
+body.dark-mode .notice.ok{
+  background:#10281f;
+  border-color:#285c43;
+}
+body.dark-mode .notice.bad{
+  background:#35191d;
+  border-color:#6d2d35;
+}
+body.dark-mode .checks label{
+  border-color:#34465f;
+}
+@media print{
+  body.dark-mode,
+  body.dark-mode #dayViewPanel,
+  body.dark-mode #dayViewPanel *{
+    background:white!important;
+    color:black!important;
+  }
+}
+
+/* V2.12.1 — gráfico de linhas + repetição semanal/mensal */
+.analysis-head{align-items:flex-end}
+.analysis-controls{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.analysis-controls>div{min-width:170px}
+
+.line-chart-legend{
+  display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+  margin:10px 0 8px;font-size:12px;color:#475569
+}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.variety-dot{background:#2563eb}.repeat-dot{background:#dc2626}
+
+.line-chart-wrap{
+  width:100%;min-height:320px;border:1px solid #e2e8f0;border-radius:12px;
+  padding:10px;background:#fbfdff;overflow-x:auto
+}
+.line-chart-wrap svg{width:100%;min-width:720px;height:310px;display:block}
+.chart-grid{stroke:#d9e2ec;stroke-width:1}
+.chart-axis{stroke:#94a3b8;stroke-width:1.2}
+.chart-variety-line{fill:none;stroke:#2563eb;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart-repeat-line{fill:none;stroke:#dc2626;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart-variety-point{fill:#2563eb}
+.chart-repeat-point{fill:#dc2626}
+.chart-label{font-size:10px;fill:#64748b}
+
+.weekly-monthly-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px
+}
+.weekly-monthly-grid h3{margin-bottom:8px}
+.repeat-good{font-weight:800;color:#15803d}
+.repeat-mid{font-weight:800;color:#b45309}
+.repeat-high{font-weight:800;color:#b91c1c}
+
+body.dark-mode .line-chart-wrap{background:#162235;border-color:#2b3b52}
+body.dark-mode .line-chart-legend{color:#cbd5e1}
+body.dark-mode .chart-label{fill:#cbd5e1}
+body.dark-mode .chart-grid{stroke:#334155}
+body.dark-mode .chart-axis{stroke:#64748b}
+
+@media(max-width:900px){
+  .analysis-head{align-items:flex-start}
+  .analysis-controls{width:100%}
+  .weekly-monthly-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .analysis-controls{flex-direction:column;align-items:stretch}
+  .analysis-controls>div{width:100%}
+}
+
+/* ====================== SGRO 3.0 ====================== */
+:root{--brand:#245dec;--brand-faint:#edf3ff;--heavy:#be123c;--heavy-fill:#ffe4e6}
+html{scroll-behavior:smooth}
+header{background:linear-gradient(110deg,#0c1529,#182c52);box-shadow:0 6px 18px #0c1b3910}
+.logo-mark{display:inline-grid;place-items:center;background:#5281ff;border-radius:10px;width:38px;height:38px;font-size:22px;vertical-align:middle;margin-right:8px;color:#fff;box-shadow:0 3px 15px #3b82f680}
+.quick-nav{display:flex;gap:6px;flex-wrap:wrap;padding:5px 0 16px}
+.quick-nav a{text-decoration:none;border:1px solid #dce5f2;background:white;border-radius:10px;padding:8px 11px;font-size:12px;color:#273f64;font-weight:750}
+.quick-nav a:hover{background:#eaf0fc}
+.insights-panel{background:linear-gradient(100deg,#ffffff,#f5f8ff)}
+.insight-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{font-size:10px;letter-spacing:.13em;font-weight:850;color:#5379ba}
+.state-pill{font-weight:800;border-radius:999px;background:#fff7d8;color:#854d0e;padding:7px 12px;font-size:11px;white-space:nowrap}
+.state-pill.complete{background:#dcfce7;color:#166534}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;margin-top:14px}
+.insight-item{background:white;border:1px solid #e3eaf7;border-radius:12px;padding:12px}
+.insight-item b{display:block;font-size:21px;margin:3px 0}
+.insight-item small{display:block;color:#6a7c98;font-size:11px}
+.insight-item.h-alert{border-color:#fecdd3;background:#fff5f6}
+.stage-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.stage-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.stage-status{font-size:12px;color:#596f90;font-weight:750}
+.history-panel{border:1px solid #dce5f5;background:#f9fbff;margin-top:18px;padding:14px;border-radius:12px}
+.history-heading{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.history-heading h3{margin:0 0 5px;font-size:15px}
+.history-heading p{margin:0}
+.history-counter{font-size:11px;font-weight:800;padding:7px 10px;border-radius:999px;background:#e8effe;white-space:nowrap;color:#2754ae}
+.history-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.history-nav button{padding:8px 11px;font-size:11px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.history-preview{margin-top:11px;overflow-x:auto}
+.history-preview table{font-size:12px;min-width:570px}
+.history-preview th,.history-preview td{padding:7px}
+.history-preview .hint{font-size:12px;color:#64748b;padding:8px 0}
+.heavy-process{background:#fff2f4!important;border-color:#fda4af!important;box-shadow:inset 3px 0 0 var(--heavy)}
+.heavy-process .proc{color:#9f1239}
+.heavy-badge{display:none!important}
+.heavy-cell{background:var(--heavy-fill)!important;color:#9f1239!important;font-weight:850!important}
+.process-chip .heavy-switch{background:#fff1f2;color:#9f1239;border:1px solid #fda4af}
+.process-chip .heavy-switch.is-heavy{background:#be123c;color:white}
+.process-chip .heavy-mini{color:#9f1239;font-size:10px}
+.report-actions,.backup-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.trend-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:20px}
+.trend-head select{max-width:200px}
+.trend-head .muted{margin:2px 0}
+.aggregate-chart{min-height:160px;border:1px solid #e0e8f3;padding:12px;border-radius:12px;background:#fbfdff;overflow-x:auto}
+.aggregate-chart svg{width:100%;min-width:470px;height:180px;display:block}
+.backup-note{margin:8px 0;background:#fff9eb;border:1px solid #f7dba5;border-radius:11px;padding:10px 12px;display:flex;gap:10px;align-items:baseline;font-size:12px}
+.backup-note span{color:#845b18}
+#historyPreview tr:nth-child(even){background:#f6f9ff}
+#printRoot{display:none}
+body.dark-mode .quick-nav a,body.dark-mode .insights-panel,body.dark-mode .insight-item,body.dark-mode .history-panel,body.dark-mode .aggregate-chart{background:#132137;border-color:#2b405d;color:#e5edf8}
+body.dark-mode .history-counter{background:#253858;color:#bed3ff}
+body.dark-mode .insight-item.h-alert{background:#371f2a;border-color:#7f394a}
+body.dark-mode .history-preview tr:nth-child(even){background:#1b2a40}
+body.dark-mode .heavy-process{background:#3a1b29!important;border-color:#a43e5c!important}
+body.dark-mode .heavy-process .proc{color:#ffb4c4}
+body.dark-mode .heavy-cell{background:#4b2433!important;color:#ffbccb!important}
+body.dark-mode .backup-note{background:#332b20;border-color:#65512c}
+body.dark-mode .backup-note span{color:#f7d89b}
+body.dark-mode .insight-item small,body.dark-mode .stage-status,body.dark-mode .history-preview .hint{color:#a4b6cf}
+@media(max-width:700px){.insight-head,.history-heading,.trend-head{flex-direction:column;align-items:flex-start}.history-nav button{flex:1}.history-panel{padding:10px}}
+/* printRoot is the only printable content when print is requested from the app. */
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  body.print-day,body.print-report{margin:0!important;background:white!important;color:#111!important}
+  body.print-day > header,body.print-day > main,body.print-day > dialog,
+  body.print-report > header,body.print-report > main,body.print-report > dialog{display:none!important}
+  body.print-day #printRoot,body.print-report #printRoot{display:block!important;position:static!important;width:100%!important;visibility:visible!important;background:#fff!important;color:#111!important}
+  body.print-day #printRoot *,body.print-report #printRoot *{visibility:visible!important;color:inherit}
+  #printRoot h1{font-size:21px;margin:0 0 6px}
+  #printRoot p{font-size:12px;margin:0 0 12px;color:#334155!important}
+  #printRoot table{border-collapse:collapse;width:100%;font-size:11px}
+  #printRoot th,#printRoot td{border:1px solid #cbd5e1;padding:6px 8px;white-space:normal}
+  #printRoot th{background:#eff3f9!important;color:#152137!important}
+  #printRoot .heavy-cell{background:#ffe4e6!important;color:#9f1239!important}
+  #printRoot .print-legend{font-size:10px;color:#6b7280;margin:10px 0}
+  #printRoot .print-subtitle{font-size:11px;color:#465163}
+  #printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* Contraste extra para o histórico no modo escuro. */
+body.dark-mode #historyPreview td,body.dark-mode #historyPreview th{background:transparent!important;color:#e2e8f0!important}
+body.dark-mode #historyPreview .heavy-cell{background:#4b2433!important;color:#ffbdca!important}
+
+
+/* ====================== SGRO 3.1 ====================== */
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.skip-link{position:fixed;left:10px;top:-60px;z-index:9999;background:#fff;color:#111;padding:10px 14px;border-radius:8px;box-shadow:0 4px 18px #0003;font-weight:800}
+.skip-link:focus{top:10px}
+.action-separator{display:inline-block;width:1px;height:28px;background:#cfd9e8;margin:0 2px}
+.subhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.subhead h3{margin:0}
+.trend-section{margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0}
+.trend-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.legacy-analysis-hooks{display:none!important}
+
+/* Classificação de carga */
+.workload-picker{display:flex;align-items:center;gap:5px;font-size:10px;color:#64748b}
+.workload-picker span{font-weight:800}
+.workload-picker select{padding:5px 7px;font-size:10px;min-width:94px}
+.heavy-process{background:#fff2f4!important;border-color:#fda4af!important;box-shadow:inset 4px 0 0 #be123c}
+.heavy-process .proc{color:#9f1239}
+.moderate-process{background:#fff9e8!important;border-color:#f6c453!important;box-shadow:inset 4px 0 0 #d97706}
+.moderate-process .proc{color:#92400e}
+.light-process{box-shadow:inset 3px 0 0 #22c55e}
+.heavy-cell{background:#ffe4e6!important;color:#9f1239!important;font-weight:850!important}
+.moderate-cell{background:#fff3c4!important;color:#8a4b08!important;font-weight:800!important}
+.light-cell{background:transparent}
+body.dark-mode .moderate-process{background:#3a2d14!important;border-color:#8a621c!important}
+body.dark-mode .moderate-process .proc{color:#ffd98a}
+body.dark-mode .moderate-cell{background:#3b2f18!important;color:#ffe1a3!important}
+.load-symbol{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:999px;margin-left:6px;font-size:10px;font-weight:900;background:#0f172a;color:#fff}
+
+/* Gráfico de barras por pessoa */
+.employee-bar-chart{width:100%;overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;padding:10px;background:#fbfdff;margin-top:12px}
+.employee-bar-chart svg{display:block;width:100%;min-width:760px;height:300px}
+.bar-grid{stroke:#d9e2ec;stroke-width:1}
+.bar-axis-label{fill:#64748b;font-size:10px}
+.employee-bar{fill:#2563eb}
+.employee-bar.bar-reached{fill:#16a34a}
+.employee-bar.bar-pending{fill:#2563eb}
+.bar-value{fill:#0f172a;font-size:11px;font-weight:900}
+.bar-percent{fill:#64748b;font-size:9px}
+.variety-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px}
+.variety-detail{border:1px solid #e2e8f0;border-radius:10px;padding:9px;background:#fbfdff}
+.variety-detail b,.variety-detail span,.variety-detail small{display:block}
+.variety-detail span{font-weight:800;margin-top:2px}
+.variety-detail small{color:#64748b;margin-top:4px}
+body.dark-mode .employee-bar-chart,body.dark-mode .variety-detail{background:#162235;border-color:#2b3b52}
+body.dark-mode .bar-grid{stroke:#334155}
+body.dark-mode .bar-axis-label,body.dark-mode .bar-percent{fill:#cbd5e1}
+body.dark-mode .bar-value{fill:#f8fafc}
+
+/* Restrições removíveis */
+.away{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* Acessibilidade */
+.accessibility-dialog{max-width:520px;width:min(92vw,520px)}
+.toggle-line{display:flex!important;align-items:center;gap:9px;margin-top:10px}
+.toggle-line input{width:auto}
+body.a11y-contrast{filter:contrast(1.18)}
+body.a11y-contrast button,body.a11y-contrast input,body.a11y-contrast select{border-width:2px!important}
+body.a11y-reduce-motion *,body.energy-saver *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.a11y-focus :focus-visible{outline:4px solid #f59e0b!important;outline-offset:3px!important}
+body.energy-saver header{background:#101827!important}
+body.energy-saver .panel,body.energy-saver .stat,body.energy-saver .insight-item{box-shadow:none!important}
+body.energy-saver .insights-panel,body.energy-saver header{background-image:none!important}
+
+/* Impressão */
+@media print{
+  #printRoot .moderate-cell{background:#fff3c4!important;color:#8a4b08!important}
+  #printRoot .heavy-cell{background:#ffe4e6!important;color:#9f1239!important}
+  #printRoot svg{max-width:100%;height:auto}
+  #printRoot .variety-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+  #printRoot .variety-kpi,#printRoot .variety-detail{border:1px solid #cbd5e1;padding:6px}
+  #printRoot .print-details{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+}
+
+/* Responsivo */
+@media(max-width:900px){
+  .header-actions{justify-content:flex-start}
+  .scale-actions{justify-content:flex-start}
+  .action-separator{display:none}
+}
+@media(max-width:620px){
+  .header-actions{width:100%}
+  .header-actions button{flex:1}
+  .subhead{align-items:flex-start;flex-direction:column}
+  .trend-controls{width:100%}
+  .trend-controls select,.trend-controls button{width:100%}
+}
+
+
+/* V3.1.2 — barras segmentadas A / B / C / D */
+.employee-bar-segment{
+  stroke-width:1;
+}
+.segment-active{
+  fill:#2563eb;
+  stroke:#1d4ed8;
+}
+.segment-empty{
+  fill:#e8eef6;
+  stroke:#cbd5e1;
+}
+.segment-letter{
+  font-size:12px;
+  font-weight:900;
+  pointer-events:none;
+}
+.segment-letter-active{
+  fill:#ffffff;
+}
+.segment-letter-empty{
+  fill:#94a3b8;
+}
+body.dark-mode .segment-empty{
+  fill:#243247;
+  stroke:#3b4d66;
+}
+body.dark-mode .segment-letter-empty{
+  fill:#94a3b8;
+}
+
+
+/* ====================== SGRO 3.2 — navegação por páginas ====================== */
+.app-page{display:none}
+.app-page.active{display:block;animation:pageIn .14s ease-out}
+@keyframes pageIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.page-nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  gap:7px;
+  align-items:center;
+  overflow-x:auto;
+  padding:10px 2px;
+  margin-bottom:12px;
+  background:linear-gradient(#f4f7fb 75%,rgba(244,247,251,.92));
+  scrollbar-width:thin;
+}
+.page-nav a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:0 15px;
+  border:1px solid #d6dfeb;
+  border-radius:10px;
+  background:#fff;
+  color:#334155;
+  font-size:12px;
+  font-weight:800;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease;
+}
+.page-nav a:hover{border-color:#9fb0c7;background:#f8fafc}
+.page-nav a.active{
+  color:#fff;
+  background:#2563eb;
+  border-color:#2563eb;
+  box-shadow:0 4px 12px rgba(37,99,235,.20);
+}
+.page-nav a:active{transform:translateY(1px)}
+
+.global-day-toolbar{
+  position:relative;
+  z-index:5;
+  margin-bottom:14px;
+}
+
+/* Botões mais consistentes e profissionais */
+button{
+  min-height:38px;
+  padding:0 14px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+  box-shadow:0 1px 2px rgba(15,23,42,.06);
+  transition:transform .12s ease,filter .12s ease,box-shadow .12s ease;
+}
+button:hover:not(:disabled){
+  filter:brightness(.98);
+  box-shadow:0 3px 9px rgba(15,23,42,.10);
+}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+
+.theme-toggle{min-height:38px;padding:0 13px}
+.scale-actions{gap:7px}
+.scale-actions button{min-height:38px;padding:0 13px}
+.stage-actions button{min-height:36px;padding:0 12px}
+.tab{min-height:36px;padding:0 13px}
+.process button{min-height:32px;padding:0 10px;font-size:11px}
+.process-chip button{min-height:30px;padding:0 9px;font-size:10px}
+.rowbtn{gap:6px;flex-wrap:wrap}
+.rowbtn button{min-height:32px;padding:0 10px;font-size:10.5px}
+.support-actions button{min-height:34px;padding:0 11px;font-size:11px}
+.support-stage-btn{min-height:34px;padding:0 11px}
+.add-process-row button{min-height:40px;padding:0 16px}
+#addPerson{min-height:40px;padding:0 16px}
+.dlg button{min-height:38px;padding:0 15px}
+
+/* Espaço interno de cada página */
+.app-page>.panel:first-child,
+.app-page>.stats:first-child{margin-top:0}
+
+/* Navegação escura */
+body.dark-mode .page-nav{
+  background:linear-gradient(#0b1220 75%,rgba(11,18,32,.92));
+}
+body.dark-mode .page-nav a{
+  background:#162235;
+  border-color:#2b3b52;
+  color:#dbe6f5;
+}
+body.dark-mode .page-nav a:hover{background:#1c2a40}
+body.dark-mode .page-nav a.active{
+  background:#2563eb;
+  border-color:#2563eb;
+  color:white;
+}
+
+@media(max-width:900px){
+  .page-nav{top:0}
+  .global-day-toolbar{align-items:stretch}
+}
+@media(max-width:620px){
+  button{min-height:42px;font-size:12px}
+  .page-nav a{min-height:42px;padding:0 14px}
+  .global-day-toolbar button{width:100%}
+  .scale-actions button{width:100%}
+}
+
+
+/* ====================== SGRO 3.3 ====================== */
+
+/* Histórico: contraste consistente no modo escuro, sem linhas brancas. */
+body.dark-mode #historyPreview table{
+  background:#101b2c!important;
+  color:#eef5ff!important;
+}
+body.dark-mode #historyPreview tbody tr:nth-child(odd){
+  background:#122036!important;
+}
+body.dark-mode #historyPreview tbody tr:nth-child(even){
+  background:#192a43!important;
+}
+body.dark-mode #historyPreview tbody tr:nth-child(odd) > th,
+body.dark-mode #historyPreview tbody tr:nth-child(odd) > td:not(.heavy-cell):not(.moderate-cell){
+  background:#122036!important;
+  color:#eef5ff!important;
+}
+body.dark-mode #historyPreview tbody tr:nth-child(even) > th,
+body.dark-mode #historyPreview tbody tr:nth-child(even) > td:not(.heavy-cell):not(.moderate-cell){
+  background:#192a43!important;
+  color:#eef5ff!important;
+}
+body.dark-mode #historyPreview thead th{
+  background:#0d1727!important;
+  color:#f8fbff!important;
+}
+body.dark-mode #historyPreview .heavy-cell{
+  background:#552638!important;
+  color:#ffd0da!important;
+}
+body.dark-mode #historyPreview .moderate-cell{
+  background:#4a391b!important;
+  color:#ffe7a8!important;
+}
+
+/* Horários editáveis. */
+.tab{
+  gap:7px;
+}
+.tab-time{pointer-events:none}
+.tab-edit-time{
+  display:inline-grid;
+  place-items:center;
+  width:21px;
+  height:21px;
+  margin-right:-5px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:900;
+  opacity:.66;
+  cursor:pointer;
+}
+.tab:hover .tab-edit-time,.tab-edit-time:focus{opacity:1;background:rgba(15,23,42,.09)}
+body.dark-mode .tab:hover .tab-edit-time,
+body.dark-mode .tab-edit-time:focus{background:rgba(255,255,255,.12)}
+.tab.active .tab-edit-time{opacity:.9}
+
+/* Histórico e quantidade de variações. */
+.history-metrics{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  align-items:center;
+}
+.variation-counter{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:0 11px;
+  border-radius:999px;
+  background:#eef4ff;
+  color:#1d4ed8;
+  border:1px solid #cdddfc;
+  font-size:11px;
+  font-weight:850;
+}
+.variation-counter.no-variations{
+  background:#fff1f2;
+  color:#be123c;
+  border-color:#fecdd3;
+}
+body.dark-mode .variation-counter{
+  background:#182b48;
+  border-color:#314e75;
+  color:#c5d9ff;
+}
+body.dark-mode .variation-counter.no-variations{
+  background:#40202a;
+  border-color:#743445;
+  color:#ffc3d0;
+}
+.danger-outline{
+  background:#fff!important;
+  color:#b42335!important;
+  border:1px solid #ef9aa8!important;
+}
+body.dark-mode .danger-outline{
+  background:#1e293b!important;
+  color:#ffb3bf!important;
+  border-color:#7c3f4e!important;
+}
+
+/* Modo economia visual: reduz repaints/efeitos e fica claramente perceptível. */
+html.energy-saver-root{scroll-behavior:auto!important}
+body.energy-saver,
+body.energy-saver *{
+  animation:none!important;
+  transition:none!important;
+  text-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body.energy-saver .panel,
+body.energy-saver .stat,
+body.energy-saver .insight-item,
+body.energy-saver button,
+body.energy-saver dialog,
+body.energy-saver .process,
+body.energy-saver .support-card,
+body.energy-saver .employee-bar-chart,
+body.energy-saver .variety-detail{
+  box-shadow:none!important;
+}
+body.energy-saver header,
+body.energy-saver .insights-panel,
+body.energy-saver .page-nav,
+body.energy-saver .employee-bar,
+body.energy-saver .energy-bar,
+body.energy-saver .rotation-bar{
+  background-image:none!important;
+}
+body.energy-saver .page-nav{
+  position:static!important;
+}
+body.energy-saver .app-page.active{
+  animation:none!important;
+}
+#energySaver.energy-on{
+  background:#14532d!important;
+  color:#ecfdf5!important;
+  border-color:#166534!important;
+}
+
+/* Botões que ficaram após simplificação da escala. */
+.scale-actions{
+  align-items:center;
+}
+@media(max-width:900px){
+  .history-metrics{justify-content:flex-start}
+}
+
+
+/* ====================== Mobile 3.4 ====================== */
+.mobile-badge{
+  display:inline-flex;
+  align-items:center;
+  margin-top:6px;
+  padding:4px 8px;
+  border-radius:999px;
+  background:#163a66;
+  color:#dbeafe;
+  font-size:10px;
+  font-weight:800;
+}
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  overscroll-behavior-y:contain;
+  -webkit-tap-highlight-color:transparent;
+}
+button,a,input,select{
+  touch-action:manipulation;
+}
+@media(max-width:760px){
+  body{
+    min-width:0!important;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  header{
+    padding:14px 14px 12px!important;
+    gap:12px!important;
+    align-items:flex-start!important;
+  }
+  header h1{font-size:20px!important}
+  header p{font-size:11px!important}
+  .header-actions{
+    width:100%;
+    display:grid!important;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px!important;
+  }
+  .header-actions button{
+    width:100%;
+    min-height:44px!important;
+    padding:0 8px!important;
+    font-size:10px!important;
+  }
+  main{
+    width:100%!important;
+    max-width:none!important;
+    padding:10px 10px 24px!important;
+  }
+  .page-nav{
+    position:sticky!important;
+    top:0!important;
+    z-index:100!important;
+    margin:0 -10px 10px!important;
+    padding:8px 10px!important;
+    gap:6px!important;
+    overflow-x:auto!important;
+    scroll-snap-type:x proximity;
+  }
+  .page-nav a{
+    min-width:max-content;
+    min-height:44px!important;
+    padding:0 14px!important;
+    scroll-snap-align:start;
+    font-size:11px!important;
+  }
+  .panel{
+    border-radius:12px!important;
+    padding:13px!important;
+    margin-bottom:10px!important;
+  }
+  .global-day-toolbar{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:9px!important;
+  }
+  .global-day-toolbar>div:first-child,
+  .global-day-toolbar .grow{
+    grid-column:1/-1;
+  }
+  .global-day-toolbar button{
+    width:100%!important;
+    min-height:44px!important;
+  }
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .stat{min-height:76px!important;padding:10px!important}
+  .stat b{font-size:19px!important}
+  .insights{grid-template-columns:1fr 1fr!important;gap:7px!important}
+  .insight-item{min-height:92px!important;padding:10px!important}
+  .add-process-row{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    max-width:none!important;
+  }
+  .add-process-row input,.add-process-row button{width:100%!important;min-height:44px!important}
+  .process-chips{gap:7px!important}
+  .process-chip{
+    width:100%!important;
+    border-radius:10px!important;
+    display:grid!important;
+    grid-template-columns:auto 1fr!important;
+    gap:7px!important;
+    align-items:center!important;
+  }
+  .process-chip>b{font-size:13px!important}
+  .process-chip button,.process-chip select{
+    min-height:38px!important;
+  }
+  .workload-picker{grid-column:1/-1!important;justify-content:space-between!important}
+  .scale-header{
+    flex-direction:column!important;
+    gap:10px!important;
+  }
+  .scale-actions{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    width:100%!important;
+    gap:7px!important;
+  }
+  .scale-actions button{
+    width:100%!important;
+    min-height:44px!important;
+    font-size:10px!important;
+  }
+  .scale-actions #generate,.scale-actions #historyRestore,.scale-actions #printScale{
+    grid-column:1/-1;
+  }
+  .tabs{
+    display:grid!important;
+    grid-template-columns:repeat(2,1fr)!important;
+    gap:7px!important;
+    width:100%!important;
+  }
+  .tab{
+    width:100%!important;
+    min-height:44px!important;
+    justify-content:center!important;
+  }
+  .stage-toolbar{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:9px!important;
+  }
+  .stage-actions{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:7px!important;
+    width:100%!important;
+  }
+  .stage-actions button{width:100%!important;min-height:44px!important}
+  #grid.grid{
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+  }
+  .process{
+    min-height:auto!important;
+    padding:12px!important;
+  }
+  .process .assigned{font-size:16px!important}
+  .history-panel{overflow:hidden!important}
+  .history-heading{flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
+  .history-metrics{justify-content:flex-start!important}
+  #historyPreview,.table{
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  table{min-width:650px}
+  #dayViewPanel .head{
+    flex-direction:column!important;
+    align-items:stretch!important;
+  }
+  #printDay{width:100%!important}
+  .weekly-monthly-grid{grid-template-columns:1fr!important}
+  .trend-head{
+    flex-direction:column!important;
+    align-items:stretch!important;
+  }
+  .trend-controls{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    width:100%!important;
+  }
+  .trend-controls select,.trend-controls button{
+    width:100%!important;
+    min-height:44px!important;
+  }
+  .employee-bar-chart{padding:6px!important}
+  .variety-details{grid-template-columns:1fr!important}
+  .support-card{
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+  }
+  .support-actions{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    width:100%!important;
+  }
+  .support-actions button{width:100%!important;min-height:44px!important}
+  .support-stage-buttons{
+    display:grid!important;
+    grid-template-columns:repeat(2,1fr)!important;
+  }
+  .support-stage-btn{width:100%!important;min-height:44px!important}
+  .cols{grid-template-columns:1fr!important}
+  .person{
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+  }
+  .rowbtn{
+    display:grid!important;
+    grid-template-columns:repeat(2,1fr)!important;
+    width:100%!important;
+  }
+  .rowbtn button{width:100%!important;min-height:40px!important}
+  .away{
+    align-items:flex-start!important;
+    flex-direction:column!important;
+  }
+  .away button{width:100%!important;min-height:42px!important}
+  dialog{
+    width:calc(100vw - 20px)!important;
+    max-width:none!important;
+    max-height:90vh!important;
+    margin:auto!important;
+    border-radius:14px!important;
+  }
+  dialog form{overflow-y:auto!important;max-height:86vh!important}
+  .checks{grid-template-columns:repeat(2,1fr)!important}
+  .checks label{min-height:42px!important}
+  input,select{
+    min-height:44px!important;
+    font-size:16px!important; /* evita zoom automático no iPhone */
+  }
+  button{min-height:44px!important}
+  .dlg{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:8px!important;
+  }
+  .dlg button{width:100%!important}
+  #logs .log{font-size:11px!important;line-height:1.45!important}
+}
+@media(max-width:400px){
+  .stats,.insights{grid-template-columns:1fr!important}
+  .scale-actions,.stage-actions,.rowbtn,.support-stage-buttons,.dlg{grid-template-columns:1fr!important}
+  .checks{grid-template-columns:1fr!important}
+}
+
+/* Mobile 3.4.1 — mensagens de cobertura mais legíveis */
+.notice.bad{
+  line-height:1.45;
+}
+.notice.bad b{
+  font-weight:900;
+}
+
+/* 3.4.2 — contingência */
+.process.contingency-missing{
+  border:2px solid #dc2626!important;
+  background:#fff1f2!important;
+}
+.process.contingency-missing .proc{color:#b91c1c!important}
+body.dark-mode .process.contingency-missing{
+  background:#35191d!important;
+  border-color:#ef4444!important;
+}
+body.dark-mode .process.contingency-missing .proc{color:#fecaca!important}
+
+
+/* ====================== SGRO Mobile 3.5 ====================== */
+/* Paleta da demonstração acadêmica. */
+:root{
+  --sgro-red:#EB0A1E;
+  --sgro-red-dark:#B80014;
+  --sgro-black:#000000;
+  --sgro-gray:#58595B;
+  --sgro-light:#F5F5F5;
+  --sgro-white:#FFFFFF;
+}
+body{background:#f4f4f4;color:#1a1a1a}
+header{
+  background:#000!important;
+  border-bottom:4px solid var(--sgro-red);
+}
+.brand-lockup{display:flex;align-items:center;gap:14px}
+.brand-logo-wrap{
+  min-width:92px;
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  border-radius:8px;
+  padding:7px 10px;
+}
+.sgro-approved-logo{max-width:100%;max-height:36px;object-fit:contain}
+.sgro-word-fallback{
+  display:inline-block;
+  color:var(--sgro-red);
+  font-size:17px;
+  font-weight:950;
+  letter-spacing:.10em;
+}
+.brand-title-wrap h1{margin:0 0 3px}
+.brand-title-wrap h1 small{background:var(--sgro-red)!important;color:#fff}
+.mobile-badge{background:#272727!important;color:#fff!important;border:1px solid #444}
+button{background:var(--sgro-red);color:#fff}
+button:hover:not(:disabled){filter:brightness(.93)}
+.ok{background:#000!important;color:#fff!important}
+.danger{background:var(--sgro-red)!important}
+.light{background:#efefef!important;color:#1a1a1a!important;border:1px solid #d5d5d5!important}
+.theme-toggle{background:#fff!important;color:#111!important;border:1px solid #ddd!important}
+.page-nav a.active{
+  background:var(--sgro-red)!important;
+  border-color:var(--sgro-red)!important;
+  color:#fff!important;
+  box-shadow:0 4px 12px rgba(235,10,30,.22)!important;
+}
+.page-nav a:hover{border-color:#aaa!important}
+.tab.active{background:#000!important;color:#fff!important}
+.support-stage-btn.selected{background:var(--sgro-red)!important;border-color:var(--sgro-red)!important}
+.support-auto.on{background:#000!important}
+.status-support,.apoio-cell{color:var(--sgro-red-dark)!important}
+.apoio-cell{background:#fff0f1!important}
+.notice{background:#fff;border-color:#d7d7d7}
+.notice.ok{background:#f7f7f7;border-color:#bdbdbd}
+.notice.bad{background:#fff0f1;border-color:#f3a3ad}
+.tag{background:#efefef;color:#222}
+.insights-panel{background:#fff!important}
+.insight-item{border-top:3px solid var(--sgro-red)!important}
+.responsible-panel{
+  border-left:5px solid var(--sgro-red)!important;
+}
+.responsible-row{
+  display:grid;
+  grid-template-columns:minmax(240px,520px) auto;
+  gap:10px;
+  align-items:center;
+}
+.responsible-status{
+  color:var(--sgro-gray);
+  font-size:12px;
+  font-weight:800;
+}
+#responsibleName:focus{outline:3px solid rgba(235,10,30,.18);border-color:var(--sgro-red)}
+.variety-kpi b,.stat b{color:#111}
+.employee-bar,.segment-active{fill:var(--sgro-red)!important}
+.employee-bar.bar-reached{fill:#111!important}
+.heavy-process{border-color:#f38e99!important;box-shadow:inset 4px 0 0 var(--sgro-red)!important}
+.heavy-cell{background:#ffe6e9!important;color:#9d0011!important}
+.action-separator{background:#bbb!important}
+.variation-counter{background:#fff0f1!important;color:#a70012!important;border-color:#f6bac1!important}
+#energySaver.energy-on{background:#000!important;color:#fff!important;border-color:#000!important}
+
+/* Tema escuro SGRO */
+body.dark-mode{background:#090909!important;color:#f5f5f5!important}
+body.dark-mode header{background:#000!important}
+body.dark-mode .panel,
+body.dark-mode .stat,
+body.dark-mode dialog,
+body.dark-mode .process,
+body.dark-mode .support-card,
+body.dark-mode .diag,
+body.dark-mode .info,
+body.dark-mode .support-note,
+body.dark-mode .variety-kpi,
+body.dark-mode .variety-detail{
+  background:#171717!important;
+  border-color:#353535!important;
+  color:#f4f4f4!important;
+}
+body.dark-mode .page-nav{background:#090909!important}
+body.dark-mode .page-nav a{background:#171717!important;border-color:#3a3a3a!important;color:#f2f2f2!important}
+body.dark-mode .page-nav a.active{background:var(--sgro-red)!important;border-color:var(--sgro-red)!important}
+body.dark-mode .light,
+body.dark-mode .theme-toggle{
+  background:#252525!important;
+  color:#fff!important;
+  border-color:#444!important;
+}
+body.dark-mode input,
+body.dark-mode select{background:#111!important;color:#fff!important;border-color:#444!important}
+body.dark-mode .responsible-status,
+body.dark-mode .muted,
+body.dark-mode .skills,
+body.dark-mode .meta{color:#bdbdbd!important}
+body.dark-mode .apoio-cell{background:#401017!important;color:#ffd5da!important}
+
+/* Mobile */
+@media(max-width:760px){
+  .brand-lockup{align-items:flex-start}
+  .brand-logo-wrap{min-width:76px;height:44px;padding:6px}
+  .sgro-word-fallback{font-size:13px}
+  .brand-title-wrap h1{font-size:19px!important}
+  .responsible-row{grid-template-columns:1fr}
+  .responsible-status{padding-left:2px}
+}
+
+
+/* ====================== SGRO 3.5.1 ====================== */
+/* Logo recortado da imagem fornecida pelo usuário */
+.brand-logo-wrap{
+  min-width:108px!important;
+  height:62px!important;
+  padding:0!important;
+  background:#000!important;
+  overflow:hidden;
+  border-radius:8px;
+  border:1px solid #2c2c2c;
+}
+.sgro-approved-logo{
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  display:block!important;
+}
+.sgro-word-fallback{display:none!important}
+
+/* Controles do cabeçalho menores e posicionados no canto superior direito */
+header{
+  position:relative;
+  padding-right:205px!important;
+}
+.header-actions{
+  position:absolute!important;
+  top:10px!important;
+  right:12px!important;
+  width:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  align-items:flex-end!important;
+}
+.header-actions button{
+  width:auto!important;
+  min-width:0!important;
+  min-height:30px!important;
+  height:30px!important;
+  padding:0 9px!important;
+  border-radius:8px!important;
+  font-size:9.5px!important;
+  line-height:1!important;
+  box-shadow:none!important;
+}
+#energySaver,
+#accessibilityBtn,
+#themeToggle{
+  min-height:30px!important;
+  padding:0 9px!important;
+  font-size:9.5px!important;
+}
+
+/* Desktop/tablet: deixa o cabeçalho mais limpo */
+@media(min-width:761px){
+  .header-actions{
+    flex-direction:row!important;
+    top:14px!important;
+  }
+  header{padding-right:360px!important}
+}
+
+/* Mobile: controles pequenos no canto, sem ocupar a largura inteira */
+@media(max-width:760px){
+  header{
+    min-height:118px!important;
+    padding:14px 12px!important;
+    padding-right:125px!important;
+  }
+  .brand-lockup{
+    gap:9px!important;
+    max-width:100%;
+  }
+  .brand-logo-wrap{
+    min-width:72px!important;
+    width:72px!important;
+    height:46px!important;
+  }
+  .brand-title-wrap{
+    min-width:0;
+  }
+  .brand-title-wrap h1{
+    font-size:17px!important;
+    padding-right:0!important;
+  }
+  .brand-title-wrap p{
+    font-size:9.5px!important;
+    max-width:190px;
+  }
+  .mobile-badge{
+    font-size:8.5px!important;
+    padding:3px 6px!important;
+  }
+  .header-actions{
+    top:8px!important;
+    right:8px!important;
+    gap:4px!important;
+  }
+  .header-actions button{
+    min-height:27px!important;
+    height:27px!important;
+    padding:0 7px!important;
+    font-size:8.5px!important;
+    border-radius:7px!important;
+  }
+}
+
+/* Telas muito estreitas */
+@media(max-width:390px){
+  header{
+    padding-right:112px!important;
+  }
+  .brand-logo-wrap{
+    min-width:62px!important;
+    width:62px!important;
+    height:42px!important;
+  }
+  .brand-title-wrap h1{font-size:16px!important}
+  .header-actions button{
+    min-height:26px!important;
+    height:26px!important;
+    font-size:8px!important;
+    padding:0 6px!important;
+  }
+}
+
+
+/* ====================== SGRO 3.6 — interface simplificada ====================== */
+.scale-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+.scale-title{max-width:620px}
+.scale-actions{
+  display:flex!important;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:6px!important;
+  max-width:650px;
+}
+.scale-actions button{
+  min-height:36px!important;
+  height:36px!important;
+  padding:0 11px!important;
+  font-size:10.5px!important;
+  border-radius:8px!important;
+}
+#printScale.print-compact,
+.print-compact{
+  min-height:32px!important;
+  height:32px!important;
+  width:auto!important;
+  padding:0 9px!important;
+  font-size:9.5px!important;
+  border-radius:7px!important;
+}
+#dayViewPanel .head{
+  align-items:center!important;
+}
+#dayViewPanel #printDay{
+  align-self:flex-start;
+}
+.history-panel{
+  margin-top:10px!important;
+  padding:10px 12px!important;
+  background:#fafafa!important;
+}
+.history-compact{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.history-compact h3{
+  margin:0 0 3px!important;
+  font-size:13px!important;
+}
+.history-compact p{
+  margin:0!important;
+  font-size:10px!important;
+}
+#historyPreview{display:none!important}
+.borrow-strip{margin:8px 0 0}
+.borrow-title{font-size:10px;font-weight:900;color:#666;margin-bottom:5px;text-transform:uppercase}
+.borrow-chips{display:flex;flex-wrap:wrap;gap:6px}
+.borrow-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 8px;
+  border-radius:999px;
+  border:1px solid #e3a0a7;
+  background:#fff3f4;
+  color:#7f101c;
+  font-size:10px;
+}
+.borrow-remove{
+  width:20px!important;
+  min-width:20px!important;
+  height:20px!important;
+  min-height:20px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  font-size:12px!important;
+}
+.borrowed-cell{
+  background:#fff7df!important;
+  color:#8a5b00!important;
+  font-weight:850!important;
+}
+.borrow-dialog{max-width:540px;width:min(94vw,540px)}
+body.dark-mode .history-panel{background:#141414!important}
+body.dark-mode .borrow-chip{background:#3a1c21;color:#ffd8dc;border-color:#6f333b}
+body.dark-mode .borrowed-cell{background:#3d3118!important;color:#ffe6a3!important}
+
+@media(max-width:760px){
+  .scale-header{flex-direction:column}
+  .scale-actions{
+    width:100%!important;
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:6px!important;
+  }
+  .scale-actions button{
+    width:100%!important;
+    min-height:40px!important;
+    height:40px!important;
+    font-size:10px!important;
+  }
+  .scale-actions #generate,
+  .scale-actions #borrowPerson{
+    grid-column:1/-1;
+  }
+  .scale-actions #printScale{
+    grid-column:auto!important;
+    width:auto!important;
+    justify-self:end;
+    min-height:32px!important;
+    height:32px!important;
+  }
+  .history-compact{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .history-metrics{justify-content:flex-start!important}
+  .print-compact{
+    min-height:32px!important;
+    height:32px!important;
+    width:auto!important;
+    font-size:9px!important;
+  }
+}
+
+
+/* ===== SGRO 3.6.1 — relatórios simplificados ===== */
+.report-print-group{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.print-compact{
+  min-height:30px!important;height:30px!important;
+  padding:0 8px!important;font-size:9px!important;border-radius:7px!important;
+  width:auto!important
+}
+.repeats-note{margin:0 0 8px!important}
+.weekly-monthly-grid .subhead, .trend-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+#trendSection .trend-head>div:last-child{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+#analysisPerson,#aggregateMode{min-height:32px!important;height:32px!important}
+.employee-bar-chart{overflow-x:auto}
+.grid-line{stroke:#d8dde6;stroke-width:1}
+.grid-step-label,.chart-y-label,.chart-x-label{fill:#5a6d85;font-size:10px;font-weight:700}
+.step-box{fill:#eef2f7;stroke:#d7dce6}
+.step-box-active{fill:#EB0A1E;stroke:#C00818}
+.step-box-t{fill:#8a97aa;font-size:12px;font-weight:900}
+.step-box-t-active{fill:#fff}
+.simple-seq-card{
+  background:#fff;border:1px solid #dfe5ee;border-radius:10px;padding:10px 12px
+}
+.simple-seq-card h4{margin:0 0 8px;font-size:15px}
+.simple-seq-list{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.simple-seq-list span b{display:inline-block;min-width:18px;color:#EB0A1E}
+.trend-bar{fill:#245dec}
+.trend-value{fill:#245dec;font-size:10px;font-weight:800}
+.num-bad{color:#c41818;font-weight:800}
+.num-ok{color:#0f7a2c;font-weight:800}
+body.dark-mode .simple-seq-card{background:#171717;border-color:#313131}
+body.dark-mode .grid-line{stroke:#3b414b}
+body.dark-mode .step-box{fill:#2b2f37;stroke:#454b57}
+body.dark-mode .chart-y-label, body.dark-mode .chart-x-label, body.dark-mode .grid-step-label{fill:#b7c3d3}
+@media(max-width:760px){
+  .report-print-group{width:100%;justify-content:flex-start}
+  .weekly-monthly-grid{display:block!important}
+  .weekly-monthly-grid .report-block{margin-bottom:12px}
+}
+
+
+/* SGRO 3.6.2 — status Emprestado */
+#statusModeLabel[hidden], #statusMode[hidden]{display:none!important}
+#statusMode{margin-top:4px}
+
+/* SGRO 3.6.3 — organização das seções */
+.history-standalone{margin-top:10px!important}
+.history-standalone .history-compact{align-items:flex-start!important}
+.history-standalone h2{margin:0 0 4px!important;font-size:18px!important}
+.team-support-panel{margin-top:10px!important}
+.team-support-panel h2{margin-bottom:4px!important}
+@media(max-width:760px){
+  .history-standalone h2{font-size:17px!important}
+}
+
+
+/* SGRO 3.6.4 — controles discretos no canto superior direito */
+header{
+  position:relative!important;
+}
+
+.header-actions{
+  position:absolute!important;
+  top:8px!important;
+  right:10px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:4px!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0!important;
+}
+
+.header-actions button,
+#energySaver,
+#accessibilityBtn,
+#themeToggle{
+  width:auto!important;
+  min-width:0!important;
+  min-height:26px!important;
+  height:26px!important;
+  padding:0 7px!important;
+  border-radius:7px!important;
+  font-size:8.5px!important;
+  line-height:1!important;
+  gap:3px!important;
+  box-shadow:none!important;
+  font-weight:800!important;
+}
+
+.header-actions button:hover{
+  box-shadow:none!important;
+  transform:none!important;
+}
+
+/* Dá espaço apenas o necessário para os controles, sem empurrar demais o título */
+@media(min-width:761px){
+  header{
+    padding-right:330px!important;
+  }
+  .header-actions{
+    top:9px!important;
+    right:12px!important;
+  }
+}
+
+/* No celular ficam ainda menores e colados no canto */
+@media(max-width:760px){
+  header{
+    padding-right:112px!important;
+    min-height:106px!important;
+  }
+  .header-actions{
+    top:6px!important;
+    right:6px!important;
+    flex-direction:column!important;
+    gap:3px!important;
+  }
+  .header-actions button,
+  #energySaver,
+  #accessibilityBtn,
+  #themeToggle{
+    min-height:23px!important;
+    height:23px!important;
+    padding:0 6px!important;
+    border-radius:6px!important;
+    font-size:7.8px!important;
+  }
+}
+
+/* Em telas muito estreitas, usa só o tamanho mínimo necessário */
+@media(max-width:390px){
+  header{
+    padding-right:102px!important;
+  }
+  .header-actions button,
+  #energySaver,
+  #accessibilityBtn,
+  #themeToggle{
+    min-height:22px!important;
+    height:22px!important;
+    padding:0 5px!important;
+    font-size:7.4px!important;
+  }
+}
+
+
+/* SGRO 3.6.5 — todos os botões de impressão discretos */
+button[id^="print"],
+.print-compact,
+#printDay,
+#printScale,
+#printAnalytics,
+#printVarietyChart,
+#printWeekly,
+#printMonthly,
+#printTrend,
+#printLogs{
+  width:auto!important;
+  min-width:0!important;
+  min-height:24px!important;
+  height:24px!important;
+  padding:0 6px!important;
+  border-radius:6px!important;
+  font-size:8px!important;
+  line-height:1!important;
+  gap:3px!important;
+  box-shadow:none!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+}
+
+button[id^="print"]:hover,
+.print-compact:hover{
+  box-shadow:none!important;
+  transform:none!important;
+}
+
+/* Evita que cabeçalhos estiquem o botão */
+#dayViewPanel .head,
+#varietyPanel .head,
+.subhead,
+.trend-head,
+#logsPanel .head{
+  align-items:flex-start!important;
+}
+
+#dayViewPanel #printDay,
+#varietyPanel #printAnalytics,
+#varietyPanel #printVarietyChart,
+#printWeekly,
+#printMonthly,
+#printTrend,
+#printLogs{
+  align-self:flex-start!important;
+  justify-self:end!important;
+  flex:0 0 auto!important;
+}
+
+/* Mobile: continua pequeno, mas tocável sem exagero */
+@media(max-width:760px){
+  button[id^="print"],
+  .print-compact,
+  #printDay,
+  #printScale,
+  #printAnalytics,
+  #printVarietyChart,
+  #printWeekly,
+  #printMonthly,
+  #printTrend,
+  #printLogs{
+    min-height:26px!important;
+    height:26px!important;
+    padding:0 7px!important;
+    font-size:8.2px!important;
+    width:auto!important;
+  }
+
+  #dayViewPanel .head,
+  #varietyPanel .head,
+  .subhead,
+  .trend-head,
+  #logsPanel .head{
+    flex-direction:row!important;
+    align-items:flex-start!important;
+  }
+}
+
+
+/* SGRO 3.6.6 — escala zerada */
+.empty-assignment{
+  color:#a7b0bc!important;
+  font-weight:700!important;
+}
+body.dark-mode .empty-assignment{color:#69727d!important}
+
+/* SGRO 3.6.6 — impressão corrigida */
+#printRoot{
+  display:none;
+  background:#fff;
+  color:#111;
+}
+body.is-printing #printRoot{
+  display:block!important;
+}
+
+@media print{
+  html,body{
+    background:#fff!important;
+    color:#111!important;
+    height:auto!important;
+    overflow:visible!important;
+  }
+
+  body.is-printing > *:not(#printRoot){
+    display:none!important;
+  }
+
+  body.is-printing #printRoot{
+    display:block!important;
+    visibility:visible!important;
+    position:static!important;
+    width:100%!important;
+    max-width:none!important;
+    min-height:1px!important;
+    margin:0!important;
+    padding:0!important;
+    background:#fff!important;
+    color:#111!important;
+  }
+
+  body.is-printing #printRoot,
+  body.is-printing #printRoot *{
+    visibility:visible!important;
+    opacity:1!important;
+  }
+
+  #printRoot .print-sheet{
+    display:block!important;
+    width:100%!important;
+    background:#fff!important;
+    color:#111!important;
+    padding:0!important;
+    margin:0!important;
+  }
+
+  #printRoot h1{
+    display:block!important;
+    font-size:20px!important;
+    margin:0 0 6px!important;
+    color:#111!important;
+  }
+
+  #printRoot .print-subtitle{
+    display:block!important;
+    font-size:10px!important;
+    margin:0 0 10px!important;
+    color:#444!important;
+  }
+
+  #printRoot table{
+    display:table!important;
+    width:100%!important;
+    border-collapse:collapse!important;
+    table-layout:auto!important;
+    color:#111!important;
+    background:#fff!important;
+  }
+
+  #printRoot thead{display:table-header-group!important}
+  #printRoot tbody{display:table-row-group!important}
+  #printRoot tr{display:table-row!important;break-inside:avoid}
+  #printRoot th,#printRoot td{
+    display:table-cell!important;
+    border:1px solid #bfc6cf!important;
+    padding:5px 7px!important;
+    font-size:10px!important;
+    color:#111!important;
+    background:#fff!important;
+  }
+  #printRoot th{
+    font-weight:800!important;
+    background:#f0f2f5!important;
+  }
+
+  #printRoot svg{
+    display:block!important;
+    max-width:100%!important;
+    height:auto!important;
+  }
+
+  #printRoot .heavy-cell{
+    background:#ffe5e8!important;
+    color:#9c0b1b!important;
+  }
+  #printRoot .moderate-cell{
+    background:#fff1bd!important;
+    color:#7b4c00!important;
+  }
+
+  #printRoot *{
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+}
+
+</style>
+</head><body>
+<a class="skip-link" data-page-jump="operacao" href="#operacao">Pular para a escala do dia</a>
+<header>
+<div><div class="brand-lockup"><div class="brand-logo-wrap" aria-label="SGRO"><strong style="color:#a92535;letter-spacing:.08em">SGRO</strong></div><div class="brand-title-wrap"><h1>SGRO <small>Acadêmico</small></h1><p>Gestão do rodízio, cobertura, histórico e relatórios. Use apenas dados fictícios nesta demonstração.</p><span class="mobile-badge">Demonstração com dados fictícios</span></div></div></div>
+<div class="header-actions">
+<button aria-pressed="false" class="theme-toggle" id="energySaver" type="button">⚡ Economia</button>
+<button class="theme-toggle" id="accessibilityBtn" type="button">♿ Acessibilidade</button>
+<button class="theme-toggle" id="themeToggle" type="button">🌙 Modo escuro</button>
+</div>
+</header>
+<main>
+<nav aria-label="Seções do aplicativo" class="quick-nav page-nav" role="tablist"><a data-page="operacao" href="#operacao" role="tab">Escala do dia</a><a data-page="equipe" href="#equipe" role="tab">Equipe</a><a data-page="processos" href="#processos" role="tab">Processos</a><a data-page="relatorios" href="#relatorios" role="tab">Relatórios</a><a data-page="dashboard" href="#dashboard" role="tab">Visão do turno</a><a data-page="registro" href="#registro" role="tab">Histórico</a></nav>
+<section class="panel toolbar global-day-toolbar" id="dayToolbar"><div><label>Dia</label><input id="date" type="date"/></div><div class="grow"><b id="dayLabel"></b><span>Abra qualquer data para consultar ou organizar.</span></div><button class="light" id="today">Hoje</button><button class="ok" id="confirm">Confirmar dia</button></section><div id="message"></div><div class="app-page active" data-page-view="operacao" id="operacao" role="tabpanel"><section class="panel responsible-panel" id="responsiblePanel"><div class="head"><div><h2>Responsável pelo rodízio</h2><p class="muted">Informe quem está responsável pela organização/validação do rodízio nesta data.</p></div></div><div class="responsible-row"><input autocomplete="name" id="responsibleName" placeholder="Nome do responsável" type="text"/><span class="responsible-status" id="responsibleStatus">Salvo por data</span></div></section><section class="panel" id="escala">
+<div class="scale-header">
+<div class="scale-title">
+<h2>Escala por horário</h2>
+<p class="muted">Gere a escala, navegue pelas opções anteriores ou altere um processo. Use o lápis no horário para mudar a hora.</p>
+</div>
+<div class="scale-actions"><button id="generate" type="button">Gerar rodízio</button><button class="light" id="historyPrev" type="button">← Anterior</button><button class="light" id="historyNext" type="button">Próximo →</button><button class="light danger-outline" id="clearSchedule" title="Remove todos os nomes dos processos nos quatro horários e deixa a escala pronta para um novo rodízio." type="button">Zerar escala</button><button class="light" id="borrowPerson" title="Adicionar uma pessoa emprestada somente em um horário." type="button">＋ Emprestar pessoa</button><button class="light print-compact" id="printScale" type="button">🖨 Imprimir</button></div>
+</div>
+<div class="stage-toolbar"><div class="tabs" id="tabs"></div>
+<div class="stage-actions"><span class="stage-status" id="stageStatus"></span>
+<button class="ok" id="confirmStage" type="button">Confirmar horário</button>
+<button class="light" hidden="" id="unlockStage" type="button">Liberar edição</button></div></div><div class="borrow-strip" id="borrowedList"></div>
+<div class="grid" id="grid"></div>
+</section><section class="panel printable" id="dayViewPanel">
+<div class="print-only"><h1>Rodízio de Produção</h1><p id="printDate"></p></div>
+<div class="head">
+<div><h2>Visão do dia</h2><p class="muted">Atualiza imediatamente após gerar, reorganizar ou alterar.</p></div>
+<button class="light print-compact" id="printDay" type="button">🖨 Imprimir</button>
+</div>
+<div class="table"><table id="dayTable"></table></div>
+</section><section class="panel history-panel history-standalone" id="historyPanel"><div class="history-compact"><div><h2>Histórico de opções do dia</h2><p class="muted" id="historyInfo">Use Anterior e Próximo, na escala acima, para visualizar as opções já geradas.</p></div><div class="history-metrics"><span class="history-counter" id="historyCounter">Nenhuma opção salva</span><span class="variation-counter" id="variationCount">Calculando variações…</span></div></div><div hidden="True" id="historyPreview"></div><button hidden="True" id="historyRestore" type="button"></button></section></div><div class="app-page" data-page-view="equipe" role="tabpanel">
+<div class="cols" id="pessoas"><section class="panel"><div class="head"><div><h2>Equipe e habilitações</h2><p class="muted">Edite quando alguém aprender um processo novo.</p></div><button id="addPerson">+ Nova pessoa</button></div><div id="people"></div></section><section class="panel"><h2>Fora / restrições</h2><div id="away"></div></section></div>
+<section class="panel team-support-panel" id="apoio">
+<div class="head">
+<div>
+<h2>Apoios de linha que serão usados</h2>
+<p class="muted">Escolha em quais horários cada apoio poderá ser utilizado ou deixe em modo automático.</p>
+</div>
+</div>
+<div id="supportControls"></div>
+</section></div><div class="app-page" data-page-view="processos" role="tabpanel">
+<section class="panel" id="processos">
+<div class="head">
+<div>
+<h2>Processos ativos</h2>
+<p class="muted">Crie, desative ou exclua processos e classifique cada um como leve, moderado ou pesado. A classificação também ajuda o algoritmo a distribuir a carga de forma mais justa.</p>
+</div>
+</div>
+<div class="process-manager">
+<div class="add-process-row">
+<input id="newProcessName" placeholder="Ex.: P03, P04, P11, P12"/>
+<button id="addProcessBtn">+ Adicionar processo</button>
+</div>
+<div id="activeProcesses"></div>
+<div id="inactiveProcesses"></div>
+</div>
+</section>
+</div><div class="app-page" data-page-view="relatorios" role="tabpanel">
+<section class="panel" id="varietyPanel">
+<div class="head">
+<div>
+<h2>Análise do rodízio — variedade por pessoa</h2>
+<p class="muted">Visual simples por pessoa: quais etapas A, B, C e D foram realmente usadas e quais processos apareceram em cada uma.</p>
+</div>
+<div class="report-print-group"><button class="light print-compact" id="printAnalytics" type="button">🖨 Imprimir seção</button><button class="light print-compact" id="printVarietyChart" type="button">🖨 Imprimir gráfico</button></div></div>
+<div class="variety-summary" id="varietySummary"></div>
+<div aria-label="Variedade de processos por pessoa" class="employee-bar-chart" id="varietyBarChart"></div>
+<div class="variety-details" id="varietyDetails"></div>
+<!-- Ganchos mantidos para compatibilidade com o motor estável da V3.0/V2.10. -->
+<div aria-hidden="true" class="legacy-analysis-hooks">
+<select id="analysisPeriod"><option selected="" value="30">30</option></select>
+<div id="rotationLineChart"></div>
+</div>
+<p class="muted repeats-note" id="repeatsNote">Repetição = quando a pessoa fica no mesmo processo em horários consecutivos no dia. Ex.: 16 → 16 conta 1 repetição.</p><div class="weekly-monthly-grid">
+<div class="report-block" id="weeklyRepeatBlock">
+<div class="subhead"><h3>Repetições — semana atual</h3><button class="light print-compact" id="printWeekly" type="button">🖨 Imprimir</button></div>
+<div class="table"><table id="weeklyRepeatTable"></table></div>
+</div>
+<div class="report-block" id="monthlyRepeatBlock">
+<div class="subhead"><h3>Repetições — mês atual</h3><button class="light print-compact" id="printMonthly" type="button">🖨 Imprimir</button></div>
+<div class="table"><table id="monthlyRepeatTable"></table></div>
+</div>
+</div>
+<div class="trend-section" id="trendSection">
+<div class="trend-head">
+<div>
+<h3>Tendência histórica de repetições</h3>
+<p class="muted">Somente dias com escala registrada; períodos sem dados não representam zero.</p>
+</div>
+<div class="trend-controls"><select id="analysisPerson"></select><select id="aggregateMode"><option value="day">Diário</option><option selected="selected" value="week">Semanal</option><option value="month">Mensal</option><option value="year">Anual</option></select><button class="light print-compact" id="printTrend" type="button">🖨 Imprimir tendência</button></div>
+</div>
+<div aria-label="Tendência de repetições" class="aggregate-chart" id="aggregateChart" role="img"></div>
+</div>
+</section>
+<section class="panel" id="diagnosticsPanel">
+<h2>Análise do rodízio</h2>
+<p class="muted">O sistema destaca quando a repetição foi inevitável pelas habilitações atuais.</p>
+<div id="diagnostics"></div>
+</section>
+</div><div class="app-page" data-page-view="dashboard" id="dashboard" role="tabpanel">
+<section class="stats" id="stats"></section>
+<section aria-live="polite" class="panel insights-panel"><div class="insight-head"><div>
+<span class="eyebrow">CONTROLE OPERACIONAL</span><h2>Visão do turno</h2>
+<p class="muted">Cobertura, disponibilidade e alertas para a data selecionada.</p></div>
+<span class="state-pill" id="dayState">Não confirmado</span></div>
+<div class="insights" id="insights"></div>
+</section>
+</div><div class="app-page" data-page-view="registro" role="tabpanel">
+<section class="panel" id="logsPanel">
+<div class="head">
+<div><h2>Histórico</h2><p class="muted">Histórico local das alterações realizadas no aplicativo.</p></div>
+<div class="rowbtn">
+<button class="light print-compact" id="printLogs" type="button">🖨 Imprimir</button>
+<button class="danger" id="clearLogs" type="button">Limpar registro</button>
+</div>
+</div>
+<div id="logs"></div>
+</section>
+</div>
+</main>
+<dialog id="personDlg"><form id="personForm"><h3 id="personTitle"></h3><input id="oldName" type="hidden"/><label>Nome</label><input id="personName"/><label>Processos habilitados</label><div class="checks" id="skillChecks"></div><label>Tipo</label><select id="personRole"><option value="normal">Equipe</option><option value="rotation">Apoio que pode rodiziar</option><option value="support">Apoio de linha / outra área</option></select><div class="dlg"><button class="light cancelDlg" type="button">Cancelar</button><button id="savePerson" type="submit">Salvar</button></div></form></dialog>
+<dialog id="statusDlg"><form id="statusForm"><h3 id="statusTitle"></h3><label>Status</label><select id="status"><option>Presente</option><option>Falta</option><option>Atestado</option><option>Férias</option><option>Outra área</option><option>Emprestado</option></select><label>A partir de</label><select id="statusFrom"></select><label hidden="True" id="statusModeLabel">Duração do empréstimo</label><select hidden="True" id="statusMode"><option value="single">Somente este horário</option><option value="from">A partir deste horário</option></select><div class="dlg"><button class="light cancelDlg" type="button">Cancelar</button><button id="saveStatus" type="submit">Salvar e reorganizar</button></div></form></dialog>
+<dialog id="restrictionDlg"><form id="restrictionForm"><h3 id="restrictionTitle"></h3><p>Marque os processos temporariamente proibidos.</p><div class="checks" id="restrictionChecks"></div><label>Início</label><input id="restrictionStart" type="date"/><label>Fim</label><input id="restrictionEnd" type="date"/><label>Observação operacional (não inclua diagnósticos)</label><input id="restrictionNote"/><div class="dlg"><button class="light cancelDlg" type="button">Cancelar</button><button id="saveRestriction" type="submit">Salvar restrição</button></div></form></dialog>
+<dialog id="changeDlg"><form id="changeForm"><h3 id="changeTitle"></h3><p id="changeCurrent"></p><label>Substituto habilitado</label><select id="candidate"></select><div class="info" id="candidateInfo"></div><div class="dlg"><button class="light cancelDlg" type="button">Cancelar</button><button id="applyChange" type="submit">Aplicar e redistribuir</button></div></form></dialog>
+<dialog class="accessibility-dialog" id="accessibilityDlg">
+<form method="dialog">
+<h3>Acessibilidade</h3>
+<p class="muted">Essas opções alteram apenas a apresentação do aplicativo.</p>
+<label>Tamanho do texto</label>
+<select id="a11yFontSize">
+<option value="100">Padrão</option>
+<option value="115">Grande</option>
+<option value="130">Muito grande</option>
+</select>
+<label class="toggle-line"><input id="a11yContrast" type="checkbox"/> Alto contraste</label>
+<label class="toggle-line"><input id="a11yMotion" type="checkbox"/> Reduzir movimentos e animações</label>
+<label class="toggle-line"><input id="a11yFocus" type="checkbox"/> Destaque reforçado para teclado</label>
+<label class="toggle-line"><input id="a11ySymbols" type="checkbox"/> Mostrar símbolos L / M / P para carga dos processos</label>
+<div class="dlg"><button class="light" id="resetAccessibility" type="button">Restaurar padrão</button><button value="close">Fechar</button></div>
+</form>
+</dialog>
+<div aria-hidden="false" id="printRoot"></div><script>
+const DEFAULT_STAGES=["08:00","10:00","13:00","15:00"];
+let STAGES=[...DEFAULT_STAGES];
+const DEFAULT_PROCESS_CATALOG=[
+  {name:"P01",active:true},{name:"P02",active:true},
+  {name:"P03",active:false},{name:"P04",active:false},
+  {name:"P05",active:true},{name:"P06",active:true},
+  {name:"P07",active:true},{name:"P08",active:true},
+  {name:"P09",active:true},{name:"P10",active:true}
+];
+
+/* Equipe inteiramente fictícia para demonstração. */
+const BASE=[
+ ["Operador 01", ["P01", "P02", "P05"], "normal"],
+ ["Operador 02", ["P02", "P05", "P06"], "normal"],
+ ["Operador 03", ["P05", "P06", "P07"], "normal"],
+ ["Operador 04", ["P06", "P07", "P08"], "normal"],
+ ["Operador 05", ["P07", "P08", "P09"], "normal"],
+ ["Operador 06", ["P08", "P09", "P10"], "normal"],
+ ["Operador 07", ["P09", "P10", "P01"], "normal"],
+ ["Operador 08", ["P10", "P01", "P02"], "normal"],
+ ["Operador 09", ["P01", "P05", "P07"], "normal"],
+ ["Operador 10", ["P02", "P06", "P08"], "normal"],
+ ["Operador 11", ["P05", "P09"], "rotation"],
+ ["Operador 12", ["P06", "P10"], "support"]
+].map(([name,skills,role])=>({name,skills,role,status:"Presente",from:0,restrictions:[]}));
+
+const $=s=>document.querySelector(s);
+let state=loadState();
+STAGES=state.stageTimes.slice();
+let people=state.people,days=state.days,logs=state.logs,processCatalog=state.processCatalog;
+let key="",stage=0,variant=1,editing=null,statusName="",restrictName="";
+
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function mapProcessName(name){
+  const n=String(name||"").trim().toUpperCase();
+  return n;
+}
+function unique(arr){return [...new Set(arr)]}
+function loadState(){
+  // V2.7
+  try{
+    const fresh=JSON.parse(localStorage.getItem("sgro_demo_state")||"null");
+    if(Array.isArray(fresh?.people)&&fresh?.days&&typeof fresh.days==="object")return normalizeState(fresh);
+  }catch{}
+
+  return normalizeState({people:clone(BASE),days:{},logs:[],processCatalog:clone(DEFAULT_PROCESS_CATALOG)},true);
+}
+function normalizeState(s,isMigration=false){
+  s.version=330;s.people=s.people||clone(BASE);s.days=s.days||{};s.logs=s.logs||[];
+  s.stageTimes=Array.isArray(s.stageTimes)&&s.stageTimes.length===4?s.stageTimes.slice():[...DEFAULT_STAGES];
+  s.processCatalog=s.processCatalog?.length?s.processCatalog:clone(DEFAULT_PROCESS_CATALOG);
+
+  // Catálogo: normaliza nomes e remove duplicidades por identificador.
+  const catMap=new Map();
+  for(const pr of s.processCatalog){
+    const name=mapProcessName(pr.name);
+    if(!name)continue;
+    const existing=catMap.get(name);
+    catMap.set(name,{
+      name,
+      active: existing ? (existing.active || !!pr.active) : !!pr.active,
+      deleted: existing ? (existing.deleted && !!pr.deleted) : !!pr.deleted
+    });
+  }
+  for(const d of DEFAULT_PROCESS_CATALOG){
+    if(!catMap.has(d.name) && isMigration)catMap.set(d.name,{...clone(d),deleted:false});
+  }
+  s.processCatalog=[...catMap.values()].map(p=>({...p,deleted:!!p.deleted}));
+
+
+  for(const p of s.people){
+    p.skills=unique((p.skills||[]).map(mapProcessName).filter(Boolean));
+    p.role=p.role||"normal";p.status=p.status||"Presente";p.from=Number(p.from||0);
+    p.restrictions=p.restrictions||[];
+    for(const r of p.restrictions)r.processes=unique((r.processes||[]).map(mapProcessName));
+  }
+
+  // Se for instalação nova, usa os dados-base revisados.
+  if(isMigration===false && !s.people.length)s.people=clone(BASE);
+
+
+  // Migra escalas antigas sem quebrar em colisões.
+  for(const d of Object.values(s.days)){
+    d.stages=d.stages||[{},{},{},{}];d.confirmed=d.confirmed||[false,false,false,false];
+    d.supportEnabled=d.supportEnabled||{};
+    d.stages=d.stages.map(oldStage=>{
+      const ns={};
+      for(const [pr,name] of Object.entries(oldStage||{})){
+        const mapped=mapProcessName(pr);
+        // Em colisão, preserva o valor já existente do processo novo.
+        if(!(mapped in ns))ns[mapped]=name;
+      }
+      return ns;
+    });
+    for(const p of s.people.filter(x=>x.role!=="normal")){
+      if(!Array.isArray(d.supportEnabled[p.name]))d.supportEnabled[p.name]=[false,false,false,false];
+    }
+  }
+  return s;
+}
+function persist(){
+  state={version:330,people,days,logs,processCatalog,stageTimes:STAGES.slice()};
+  localStorage.setItem("sgro_demo_state",JSON.stringify(state));
+}
+function activeProcesses(){return processCatalog.filter(p=>p.active&&!p.deleted).map(p=>p.name)}
+function allProcesses(){return processCatalog.filter(p=>!p.deleted).map(p=>p.name)}
+const blankDay=()=>({stages:[{},{},{},{}],confirmed:[false,false,false,false],supportEnabled:{},supportAuto:{},responsible:""});
+function D(){
+  if(!days[key])days[key]=blankDay();
+  days[key].supportEnabled=days[key].supportEnabled||{};
+  days[key].supportAuto=days[key].supportAuto||{};
+  if(typeof days[key].responsible!=="string")days[key].responsible="";
+  for(const p of people.filter(x=>x.role!=="normal")){
+    if(!Array.isArray(days[key].supportEnabled[p.name]))days[key].supportEnabled[p.name]=[false,false,false,false];
+    if(typeof days[key].supportAuto[p.name]!=="boolean")days[key].supportAuto[p.name]=(p.role==="rotation");
+  }
+  return days[key]
+}
+function addLog(s){logs.push(`${new Date().toLocaleString("pt-BR")} — ${s}`);logs=logs.slice(-500);persist()}
+function notice(t,c=""){ $("#message").innerHTML=`<div class="notice ${c}">${t}</div>`}
+function procOf(name,s,rec=D()){const e=Object.entries(rec.stages[s]||{}).find(([,n])=>n===name);return e?e[0]:null}
+function isAway(p,s){
+  if(p.status==="Presente")return false;
+  const from=Number(p.from||0);
+  if(p.status==="Emprestado" && (p.statusMode||"single")==="single")return Number(s)===from;
+  return Number(s)>=from;
+}
+function isSupportPerson(p){return p.role!=="normal"&&p.role!=="borrowed"}
+function isBorrowedPerson(p){return p.role==="borrowed"}
+function enabledForStage(p,s){
+  if(!isSupportPerson(p))return true;
+  return D().supportEnabled?.[p.name]?.[s]===true || D().supportAuto?.[p.name]===true
+}
+function activeForStage(p,s){
+  if(isBorrowedPerson(p))return p.borrowedDate===key&&Number(p.borrowedStage)===Number(s);
+  return !isAway(p,s)&&enabledForStage(p,s)
+}
+function restricted(p,pr){return (p.restrictions||[]).some(r=>r.processes.includes(pr)&&key>=r.start&&key<=r.end)}
+function valid(p,pr,s){return p.skills.includes(pr)&&activeForStage(p,s)&&!restricted(p,pr)}
+function seven11(a,b){return ((a==="P01"||a==="P02")&&b==="P05")||(a==="P05"&&(b==="P01"||b==="P02"))}
+function historyCount(name,pr){
+  const from=new Date(key+"T12:00:00");from.setDate(from.getDate()-30);let c=0;
+  for(const [k,d] of Object.entries(days)){if(k>=key||new Date(k+"T12:00:00")<from)continue;(d.stages||[]).forEach(s=>{if(s?.[pr]===name)c++})}
+  return c
+}
+function yesterday(name,s){const d=new Date(key+"T12:00:00");d.setDate(d.getDate()-1);const rec=days[d.toISOString().slice(0,10)];return rec?procOf(name,s,rec):null}
+function signature(stages=D().stages){
+  const ap=activeProcesses();
+  return stages.map(a=>ap.map(pr=>a?.[pr]||"-").join("|")).join("||")
+}
+
+// Motor exato por estágio.
+// Mais pessoas que processos é permitido: quem não for necessário naquele estágio fica fora/reserva.
+// A pontuação favorece rodízio entre pessoas e entre processos.
+function solveStage(s,prevAssign,dayCounts,dayTotals,seed,currentAssign=null,forced=null){
+  const procs=activeProcesses();
+  const avail=people.filter(p=>activeForStage(p,s));
+  if(avail.length<procs.length)return null;
+
+  const idx=new Map(avail.map((p,i)=>[p.name,i]));
+  if(avail.length>20)return solveStageBacktracking(s,prevAssign,dayCounts,dayTotals,seed,currentAssign,forced);
+
+  const order=[...procs].sort((a,b)=>{
+    const ca=avail.filter(p=>valid(p,a,s)).length,cb=avail.filter(p=>valid(p,b,s)).length;
+    return ca-cb||a.localeCompare(b)
+  });
+
+  let initialMask=0,initialAssign={},initialCost=0;
+  if(forced){
+    const p=people.find(x=>x.name===forced.name);
+    if(!p||!idx.has(p.name)||!valid(p,forced.process,s))return null;
+    initialMask|=1<<idx.get(p.name);initialAssign[forced.process]=p.name;
+    initialCost=assignmentCost(p,forced.process,s,prevAssign,dayCounts,dayTotals,seed,currentAssign);
+  }
+
+  let states=new Map([[initialMask,{cost:initialCost,assign:initialAssign}]]);
+  for(const pr of order){
+    if(initialAssign[pr])continue;
+    const next=new Map();
+    for(const [mask,st] of states){
+      for(let i=0;i<avail.length;i++){
+        const bit=1<<i,p=avail[i];
+        if(mask&bit)continue;
+        if(forced&&p.name===forced.name)continue;
+        if(!valid(p,pr,s))continue;
+        const nm=mask|bit,nc=st.cost+assignmentCost(p,pr,s,prevAssign,dayCounts,dayTotals,seed,currentAssign);
+        const old=next.get(nm);
+        if(!old||nc<old.cost)next.set(nm,{cost:nc,assign:{...st.assign,[pr]:p.name}});
+      }
+    }
+    if(!next.size)return null;
+    states=next;
+  }
+  let best=null;for(const st of states.values())if(!best||st.cost<best.cost)best=st;
+  return best?.assign||null
+}
+function processWorkloadWeight(pr){
+  try{
+    if(typeof window.getProcessWorkloadWeight==="function")return Number(window.getProcessWorkloadWeight(pr))||1;
+  }catch{}
+  return ["P01","P02","P05"].includes(pr)?3:1;
+}
+function personLoadSoFar(name,counts){
+  return Object.entries(counts?.[name]||{}).reduce((sum,[pr,n])=>sum+(Number(n)||0)*processWorkloadWeight(pr),0);
+}
+function assignmentCost(p,pr,s,prev,counts,totals,seed,current){
+  let c=0;
+  const old=prev?Object.entries(prev).find(([,n])=>n===p.name)?.[0]:null;
+  const activeSkills=p.skills.filter(x=>activeProcesses().includes(x));
+  const workWeight=processWorkloadWeight(pr);
+  const loadSoFar=personLoadSoFar(p.name,counts);
+  const oldWeight=old?processWorkloadWeight(old):0;
+
+  // Equilíbrio físico: evita concentrar processos pesados/moderados na mesma pessoa.
+  c+=loadSoFar*workWeight*115;
+  if(old&&oldWeight===3&&workWeight===3)c+=4200;
+  else if(old&&oldWeight+workWeight>=5)c+=1700;
+
+  // 1) Evitar ficar preso no mesmo posto.
+  if(old===pr)c+=5000;
+
+  // 2) Durante o mesmo dia, priorizar processos ainda não feitos pela pessoa.
+  c+=(counts[p.name]?.[pr]||0)*3200;
+
+  // 3) Quando há mais pessoas do que postos, alternar quem trabalha e quem fica de apoio.
+  c+=(totals[p.name]||0)*420;
+
+  // 4) Ciclo preferencial de rodízio. Cada geração muda o ponto inicial,
+  // mas tenta passar a pessoa por todos os processos que ela conhece.
+  if(activeSkills.length>1){
+    let h=0;
+    for(const ch of `${p.name}|${seed}`)h=(h*131+ch.charCodeAt(0))%10007;
+    const target=activeSkills[(s+(h%activeSkills.length))%activeSkills.length];
+    if(pr!==target)c+=520;
+  }
+
+  // Histórico de 30 dias.
+  c+=historyCount(p.name,pr)*12;
+  if(yesterday(p.name,s)===pr)c+=120;
+
+  // P01/P02 <-> P05: preferência ergonômica, nunca bloqueio.
+  if(seven11(old,pr))c+=350;
+
+  // Papel de apoio (support) continua menos prioritário.
+  // Papel de rodízio (rotation) pode entrar normalmente quando AUTO estiver ligado.
+  if(p.role==="support")c+=100;
+
+  // Gerar outra opção deve se afastar da escala atual.
+  if(current?.[pr]===p.name)c+=180;
+
+  // Pequena variação para explorar outras combinações.
+  let h2=0;
+  for(const ch of `${p.name}|${pr}|${seed}`)h2=(h2*131+ch.charCodeAt(0))%10007;
+  c+=(h2%137)/8;
+  return c
+}
+function solveStageBacktracking(s,prev,counts,totals,seed,current,forced){
+  const procs=activeProcesses(),avail=people.filter(p=>activeForStage(p,s)),used=new Set(),a={};
+  const order=[...procs].sort((x,y)=>avail.filter(p=>valid(p,x,s)).length-avail.filter(p=>valid(p,y,s)).length);
+  let best=null,bestC=Infinity,nodes=0;
+  if(forced){const p=people.find(x=>x.name===forced.name);if(!p||!valid(p,forced.process,s))return null;a[forced.process]=p.name;used.add(p.name)}
+  function go(i,c){
+    if(nodes++>400000||c>=bestC)return;
+    if(i===order.length){best={...a};bestC=c;return}
+    const pr=order[i];if(a[pr])return go(i+1,c);
+    const cand=avail.filter(p=>!used.has(p.name)&&valid(p,pr,s)).sort((x,y)=>assignmentCost(x,pr,s,prev,counts,totals,seed,current)-assignmentCost(y,pr,s,prev,counts,totals,seed,current));
+    for(const p of cand){used.add(p.name);a[pr]=p.name;go(i+1,c+assignmentCost(p,pr,s,prev,counts,totals,seed,current));delete a[pr];used.delete(p.name)}
+  }
+  go(0,0);return best
+}
+function supportPeopleAtStage(assign,s){
+  const ap=activeProcesses();
+  const assigned=new Set(Object.values(assign||{}));
+  return people.filter(p=>activeForStage(p,s)&&p.skills.some(x=>ap.includes(x))&&!assigned.has(p.name));
+}
+function dayQuality(stages){
+  let score=0;
+  const procCounts={},supportCounts={},loadTotals={};
+  for(const p of people){procCounts[p.name]={};supportCounts[p.name]=0;loadTotals[p.name]=0}
+
+  for(let s=0;s<4;s++){
+    const assign=stages[s]||{};
+    const supports=supportPeopleAtStage(assign,s);
+    const supportSet=new Set(supports.map(p=>p.name));
+
+    for(const p of people){
+      const pr=Object.entries(assign).find(([,n])=>n===p.name)?.[0]||null;
+      const prev=s?Object.entries(stages[s-1]||{}).find(([,n])=>n===p.name)?.[0]||null:null;
+      const prevSupport=s?supportPeopleAtStage(stages[s-1],s-1).some(x=>x.name===p.name):false;
+
+      if(pr){
+        if(prev===pr)score+=9000;
+        score+=(procCounts[p.name][pr]||0)*5000;
+        if(seven11(prev,pr))score+=450;
+        const w=processWorkloadWeight(pr);
+        const pw=prev?processWorkloadWeight(prev):0;
+        if(prev&&pw===3&&w===3)score+=7000;
+        else if(prev&&pw+w>=5)score+=2600;
+        loadTotals[p.name]+=w;
+        procCounts[p.name][pr]=(procCounts[p.name][pr]||0)+1;
+      }else if(supportSet.has(p.name)){
+        if(prevSupport)score+=3500;
+        score+=supportCounts[p.name]*2200;
+        supportCounts[p.name]++;
+      }
+    }
+  }
+
+  // Equilibra a carga acumulada entre quem efetivamente trabalhou no dia.
+  const workedLoads=people.map(p=>loadTotals[p.name]).filter(v=>v>0);
+  if(workedLoads.length){
+    const avg=workedLoads.reduce((a,b)=>a+b,0)/workedLoads.length;
+    for(const v of workedLoads)score+=(v-avg)*(v-avg)*420;
+  }
+
+  // Favorece variedade real por pessoa.
+  for(const p of people){
+    const used=Object.values(procCounts[p.name]).filter(v=>v>0).length;
+    const activeSkillCount=p.skills.filter(x=>activeProcesses().includes(x)).length;
+    const worked=Object.values(procCounts[p.name]).reduce((a,b)=>a+b,0);
+    const possible=Math.min(activeSkillCount,worked);
+    if(possible>used)score+=(possible-used)*6000;
+  }
+  return score
+}
+function buildDayOnce(seed,preferDifferent=false){
+  const stages=[],counts={},totals={};let prev=null;
+  for(const p of people){counts[p.name]={};totals[p.name]=0}
+  for(let s=0;s<4;s++){
+    const current=preferDifferent?D().stages[s]:null;
+    const sol=solveStage(s,prev,counts,totals,seed+s*41,current);
+    if(!sol)return null;
+    stages.push(sol);
+    for(const [pr,name] of Object.entries(sol)){
+      counts[name]??={};counts[name][pr]=(counts[name][pr]||0)+1;
+      totals[name]=(totals[name]||0)+1;
+    }
+    prev=sol;
+  }
+  return stages
+}
+function buildDay(seed,preferDifferent=false){
+  let best=null,bestScore=Infinity;
+  const attempts=36;
+  for(let i=0;i<attempts;i++){
+    const cand=buildDayOnce(seed+i*73,preferDifferent);
+    if(!cand)continue;
+    const sc=dayQuality(cand);
+    if(sc<bestScore){best=cand;bestScore=sc}
+  }
+  return best
+}
+function rebuildFromOnce(start,preferDifferent=false,seed=variant){
+  const stages=D().stages.map(x=>({...x})),counts={},totals={};
+  for(const p of people){counts[p.name]={};totals[p.name]=0}
+  for(let s=0;s<start;s++){
+    for(const [pr,name] of Object.entries(stages[s]||{})){
+      if(!activeProcesses().includes(pr))continue;
+      counts[name]??={};counts[name][pr]=(counts[name][pr]||0)+1;totals[name]=(totals[name]||0)+1
+    }
+  }
+  let prev=start>0?stages[start-1]:null;
+  for(let s=start;s<4;s++){
+    const current=preferDifferent?stages[s]:null;
+    const sol=solveStage(s,prev,counts,totals,seed+s*41,current);
+    if(!sol)return null;
+    stages[s]=sol;
+    for(const [pr,name] of Object.entries(sol)){
+      counts[name]??={};counts[name][pr]=(counts[name][pr]||0)+1;totals[name]=(totals[name]||0)+1
+    }
+    prev=sol
+  }
+  return stages
+}
+function rebuildFrom(start,preferDifferent=false){
+  let best=null,bestScore=Infinity;
+  for(let i=0;i<30;i++){
+    const cand=rebuildFromOnce(start,preferDifferent,variant+i*79);
+    if(!cand)continue;
+    const sc=dayQuality(cand);
+    if(sc<bestScore){best=cand;bestScore=sc}
+  }
+  return best
+}
+
+function emptyCounts(){
+  const counts={},totals={};
+  for(const p of people){counts[p.name]={};totals[p.name]=0}
+  return {counts,totals}
+}
+function stageIsFeasible(s){
+  const {counts,totals}=emptyCounts();
+  return !!solveStage(s,null,counts,totals,variant+777+s,null,null);
+}
+function supportCandidatesForStage(s){
+  const ap=activeProcesses();
+  return people.filter(p=>
+    isSupportPerson(p) &&
+    !isAway(p,s) &&
+    !enabledForStage(p,s) &&
+    p.skills.some(pr=>ap.includes(pr) && !restricted(p,pr))
+  );
+}
+function combinationsOf(arr,size,start=0,prefix=[],out=[]){
+  if(prefix.length===size){out.push(prefix.slice());return out}
+  for(let i=start;i<=arr.length-(size-prefix.length);i++){
+    prefix.push(arr[i]);
+    combinationsOf(arr,size,i+1,prefix,out);
+    prefix.pop();
+  }
+  return out
+}
+function withTemporarySupportEnabled(s,names,fn){
+  const before=names.map(name=>({
+    name,
+    value:D().supportEnabled?.[name]?.[s]===true
+  }));
+  for(const name of names){
+    D().supportEnabled[name]??=[false,false,false,false];
+    D().supportEnabled[name][s]=true;
+  }
+  try{return fn()}
+  finally{
+    for(const item of before){
+      D().supportEnabled[item.name][s]=item.value;
+    }
+  }
+}
+function findMinimalSupportActivation(s){
+  if(stageIsFeasible(s))return [];
+  const candidates=supportCandidatesForStage(s);
+  for(let size=1;size<=candidates.length;size++){
+    const groups=combinationsOf(candidates,size);
+    for(const group of groups){
+      const names=group.map(p=>p.name);
+      const feasible=withTemporarySupportEnabled(s,names,()=>stageIsFeasible(s));
+      if(feasible)return names;
+    }
+  }
+  return null;
+}
+function coverageDiagnosticForStage(s){
+  const ap=activeProcesses();
+  const available=people.filter(p=>activeForStage(p,s));
+  const inactiveSupports=supportCandidatesForStage(s);
+  const processLines=ap.map(pr=>{
+    const activeNames=people.filter(p=>valid(p,pr,s)).map(p=>p.name);
+    const extraNames=inactiveSupports.filter(p=>p.skills.includes(pr)&&!restricted(p,pr)).map(p=>p.name);
+    return {
+      pr,
+      activeNames,
+      extraNames
+    };
+  });
+  const uncovered=processLines.filter(x=>x.activeNames.length===0);
+  return {ap,available,inactiveSupports,processLines,uncovered};
+}
+function autoPrepareCoverageWithCoringas(){
+  const activated=[];
+  for(let s=0;s<STAGES.length;s++){
+    const names=findMinimalSupportActivation(s);
+    if(names===null){
+      return {ok:false,stage:s,activated};
+    }
+    for(const name of names){
+      D().supportEnabled[name]??=[false,false,false,false];
+      if(!D().supportEnabled[name][s]){
+        D().supportEnabled[name][s]=true;
+        activated.push({name,stage:s,time:STAGES[s]});
+      }
+    }
+  }
+  if(activated.length){
+    persist();
+    for(const item of activated){
+      addLog(`${item.name}: ativado automaticamente às ${item.time} para completar a cobertura.`);
+    }
+  }
+  return {ok:true,activated};
+}
+function detailedCoverageMessage(stageIndex){
+  const d=coverageDiagnosticForStage(stageIndex);
+  const when=STAGES[stageIndex];
+  const registered=people.filter(p=>!isAway(p,stageIndex)).length;
+  const active=d.available.length;
+
+  let details=`<b>Não foi possível montar a escala às ${when}.</b><br>`;
+  details+=`Processos ativos: <b>${d.ap.length}</b> • Pessoas cadastradas/presentes: <b>${registered}</b> • Liberadas para o rodízio: <b>${active}</b>.`;
+
+  if(d.uncovered.length){
+    details+=`<br><br><b>Processos sem nenhum candidato ativo:</b> ${d.uncovered.map(x=>x.pr).join(", ")}.`;
+  }
+
+  if(d.inactiveSupports.length){
+    details+=`<br><br><b>Apoios de linha disponíveis, mas fora desse horário:</b> ${
+      d.inactiveSupports.map(p=>`${p.name} (${p.skills.filter(pr=>d.ap.includes(pr)).join(", ")||"sem habilitação ativa"})`).join("; ")
+    }.`;
+  }
+
+  const bottlenecks=d.processLines
+    .filter(x=>x.activeNames.length>0 && x.activeNames.length<=1)
+    .map(x=>`${x.pr}: ${x.activeNames.join(", ")}`);
+  if(bottlenecks.length){
+    details+=`<br><br><b>Postos críticos:</b> ${bottlenecks.join(" • ")}.`;
+  }
+
+  details+=`<br><br>Revise habilitações/restrições ou disponibilize outro apoio de linha para esse horário.`;
+  return details;
+}
+
+
+function processPriorityScore(pr){
+  const w=processWorkloadWeight(pr);
+  return w===3?300:w===2?200:100;
+}
+function partialSolveStage(s,prevAssign,dayCounts,dayTotals,seed,currentAssign=null){
+  const procs=activeProcesses();
+  const avail=people.filter(p=>activeForStage(p,s));
+  const order=[...procs].sort((a,b)=>{
+    const ca=avail.filter(p=>valid(p,a,s)).length;
+    const cb=avail.filter(p=>valid(p,b,s)).length;
+    return ca-cb || processPriorityScore(b)-processPriorityScore(a) || a.localeCompare(b);
+  });
+
+  let best={assign:{},covered:-1,priority:-1,cost:Infinity};
+  const used=new Set(),assign={};
+  let nodes=0;
+
+  function evaluate(){
+    const keys=Object.keys(assign);
+    const covered=keys.length;
+    const priority=keys.reduce((sum,pr)=>sum+processPriorityScore(pr),0);
+    let cost=0;
+    for(const [pr,name] of Object.entries(assign)){
+      const p=people.find(x=>x.name===name);
+      if(p)cost+=assignmentCost(p,pr,s,prevAssign,dayCounts,dayTotals,seed,currentAssign);
+    }
+    if(covered>best.covered ||
+       (covered===best.covered && priority>best.priority) ||
+       (covered===best.covered && priority===best.priority && cost<best.cost)){
+      best={assign:{...assign},covered,priority,cost};
+    }
+  }
+
+  function go(i){
+    if(nodes++>220000)return;
+    if(i===order.length){evaluate();return}
+    const pr=order[i];
+    const candidates=avail
+      .filter(p=>!used.has(p.name)&&valid(p,pr,s))
+      .sort((x,y)=>assignmentCost(x,pr,s,prevAssign,dayCounts,dayTotals,seed,currentAssign)-assignmentCost(y,pr,s,prevAssign,dayCounts,dayTotals,seed,currentAssign));
+
+    for(const p of candidates){
+      used.add(p.name);assign[pr]=p.name;
+      go(i+1);
+      delete assign[pr];used.delete(p.name);
+    }
+    go(i+1);
+  }
+  go(0);
+
+  return {
+    assign:best.assign,
+    uncovered:procs.filter(pr=>!best.assign[pr])
+  };
+}
+function buildContingencyDay(seed){
+  const stages=[],uncoveredByStage=[],counts={},totals={};
+  for(const p of people){counts[p.name]={};totals[p.name]=0}
+  let prev=null;
+
+  for(let s=0;s<STAGES.length;s++){
+    const full=solveStage(s,prev,counts,totals,seed+s*41,null);
+    if(full){
+      stages.push(full);uncoveredByStage.push([]);
+      for(const [pr,name] of Object.entries(full)){
+        counts[name]??={};counts[name][pr]=(counts[name][pr]||0)+1;
+        totals[name]=(totals[name]||0)+1;
+      }
+      prev=full;
+      continue;
+    }
+
+    const part=partialSolveStage(s,prev,counts,totals,seed+s*41,null);
+    stages.push(part.assign);uncoveredByStage.push(part.uncovered);
+    for(const [pr,name] of Object.entries(part.assign)){
+      counts[name]??={};counts[name][pr]=(counts[name][pr]||0)+1;
+      totals[name]=(totals[name]||0)+1;
+    }
+    prev=part.assign;
+  }
+  return {stages,uncoveredByStage};
+}
+function applyContingencyResult(result){
+  D().stages=result.stages;
+  D().confirmed=[false,false,false,false];
+  D().contingency=result.uncoveredByStage;
+  persist();render();
+
+  const lines=[];
+  result.uncoveredByStage.forEach((list,s)=>{
+    if(list.length)lines.push(`${STAGES[s]}: ${list.join(", ")}`);
+  });
+
+  addLog(`Modo contingência gerado. Sem cobertura: ${lines.join(" | ")||"nenhuma"}.`);
+  notice(
+    `<b>Modo contingência ativado.</b><br>`+
+    `Foi montada a melhor escala possível sem colocar ninguém em processo não habilitado.`+
+    (lines.length?`<br><br><b>Sem cobertura:</b><br>${lines.join("<br>")}`:""),
+    "bad"
+  );
+}
+
+function applyDay(stages,msg){
+  if(!stages){
+    let failingStage=0;
+    for(let s=0;s<STAGES.length;s++){
+      if(!stageIsFeasible(s)){failingStage=s;break}
+    }
+    notice(detailedCoverageMessage(failingStage),"bad");
+    return false
+  }
+  D().stages=stages;D().confirmed=[false,false,false,false];persist();render();notice(msg,"ok");return true
+}
+function generate(other=false){
+  const prep=autoPrepareCoverageWithCoringas();
+
+  if(!prep.ok){
+    variant+=91;
+    applyContingencyResult(buildContingencyDay(variant));
+    return;
+  }
+
+  const before=signature();
+  let result=null;
+  for(let i=0;i<(other?30:8);i++){
+    variant+=37;
+    result=buildDay(variant,other);
+    if(result&&(!other||signature(result)!==before))break;
+  }
+
+  let msg=other?"Nova opção completa gerada para todos os processos ativos.":"Rodízio completo gerado para todos os processos ativos.";
+  if(prep.activated.length){
+    msg+=` Apoio(s) de linha ativado(s) automaticamente: ${prep.activated.map(x=>`${x.name} às ${x.time}`).join(", ")}.`;
+  }
+
+  if(result){
+    D().contingency=[[],[],[],[]];
+    if(applyDay(result,msg))addLog(other?"Outra opção de rodízio gerada.":"Rodízio completo gerado.");
+  }else{
+    variant+=91;
+    applyContingencyResult(buildContingencyDay(variant));
+  }
+}
+function emergency(){
+  let result=null;
+  for(let i=0;i<30;i++){variant+=53;result=rebuildFrom(stage,true);if(result)break}
+  if(!result){notice(`Não foi possível reorganizar a partir de ${STAGES[stage]} com os processos/apoios de linha atualmente ativos.`,"bad");return}
+  D().stages=result;for(let i=stage;i<4;i++)D().confirmed[i]=false;
+  persist();render();addLog(`Reorganização total a partir de ${STAGES[stage]}.`);notice(`Equipe reorganizada a partir de ${STAGES[stage]}. Horários anteriores preservados.`,"ok")
+}
+
+
+function borrowedToday(){
+  return people.filter(p=>isBorrowedPerson(p)&&p.borrowedDate===key)
+}
+function renderBorrowed(){
+  const box=$("#borrowedList");if(!box)return;
+  const list=borrowedToday();
+  box.innerHTML=list.length?`<div class="borrow-title">Emprestados hoje</div><div class="borrow-chips">${
+    list.map(p=>`<span class="borrow-chip"><b>${p.name}</b> • ${STAGES[p.borrowedStage]} • ${p.skills.join(", ")}
+      <button type="button" class="borrow-remove" data-n="${p.name}" title="Remover">×</button></span>`).join("")
+  }</div>`:"";
+  document.querySelectorAll(".borrow-remove").forEach(b=>b.onclick=()=>removeBorrowedPerson(b.dataset.n))
+}
+function openBorrowDialog(){
+  const dlg=$("#borrowDlg");if(!dlg)return;
+  $("#borrowName").value="";
+  $("#borrowNote").value="";
+  $("#borrowStage").innerHTML=STAGES.map((t,i)=>`<option value="${i}" ${i===stage?"selected":""}>${t}</option>`).join("");
+  $("#borrowSkills").innerHTML=activeProcesses().map(pr=>`<label><input type="checkbox" value="${pr}"> ${pr}</label>`).join("");
+  dlg.showModal()
+}
+function saveBorrowedPerson(e){
+  e.preventDefault();
+  const name=$("#borrowName").value.trim();
+  const s=Number($("#borrowStage").value);
+  const skills=[...document.querySelectorAll("#borrowSkills input:checked")].map(x=>x.value);
+  const note=$("#borrowNote").value.trim();
+  if(!name){notice("Informe o nome da pessoa emprestada.","bad");return}
+  if(people.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+    notice("Já existe uma pessoa com esse nome. Use outro nome para evitar conflito.","bad");return
+  }
+  if(!skills.length){notice("Selecione pelo menos um processo que essa pessoa sabe fazer.","bad");return}
+  people.push({
+    name,skills,role:"borrowed",status:"Presente",from:0,restrictions:[],
+    borrowedDate:key,borrowedStage:s,borrowedNote:note
+  });
+  addLog(`${name}: emprestado somente às ${STAGES[s]}${note?` • ${note}`:""}.`);
+  persist();
+  $("#borrowDlg").close();
+  render();
+  notice(`${name} disponível somente às ${STAGES[s]}. Gere o rodízio novamente.`,"ok")
+}
+function removeBorrowedPerson(name){
+  const p=people.find(x=>x.name===name&&isBorrowedPerson(x)&&x.borrowedDate===key);if(!p)return;
+  for(const st of D().stages){
+    for(const [pr,n] of Object.entries(st||{}))if(n===name)delete st[pr]
+  }
+  const idx=people.indexOf(p);if(idx>=0)people.splice(idx,1);
+  addLog(`${name}: empréstimo removido.`);
+  persist();render();
+  notice(`${name} removido do empréstimo do dia.`,"ok")
+}
+
+// ---------- PROCESSOS DINÂMICOS ----------
+function addProcess(){
+  const input=$("#newProcessName"),name=mapProcessName(input.value);
+  if(!name){alert("Digite o nome do processo.");return}
+  const existing=processCatalog.find(p=>p.name===name);
+  if(existing){
+    existing.deleted=false;
+    existing.active=true;
+    addLog(`Processo ${name} reativado/adicionado ao cadastro.`);
+  }else{
+    processCatalog.push({name,active:true,deleted:false});
+    addLog(`Novo processo ${name} adicionado.`);
+  }
+  input.value="";
+  clearFutureSchedule(0);
+  persist();render();
+  notice(`Processo ${name} está ativo. Edite as pessoas que sabem executá-lo e depois gere o rodízio.`,"ok")
+}
+function deactivateProcess(name){
+  const p=processCatalog.find(x=>x.name===name&&!x.deleted);if(!p)return;
+  if(!confirm(`Desativar ${name}? Ele sairá do rodízio, mas o processo, as habilitações e o histórico serão preservados.`))return;
+  p.active=false;
+  for(const st of D().stages)delete st[name];
+  addLog(`Processo ${name} desativado.`);
+  persist();render();
+  generate(false)
+}
+function reactivateProcess(name){
+  const p=processCatalog.find(x=>x.name===name&&!x.deleted);if(!p)return;
+  p.active=true;
+  clearFutureSchedule(0);
+  addLog(`Processo ${name} reativado.`);
+  persist();render();
+  notice(`${name} reativado. Confira as habilitações e gere o rodízio.`,"ok")
+}
+function deleteProcessPermanently(name){
+  const p=processCatalog.find(x=>x.name===name&&!x.deleted);if(!p)return;
+
+  const ok=confirm(
+    `Excluir permanentemente o processo ${name} do cadastro?\n\n`+
+    `Ele será removido das habilitações atuais e das escalas de hoje/futuras. `+
+    `O histórico dos dias anteriores será preservado.`
+  );
+  if(!ok)return;
+
+  p.active=false;
+  p.deleted=true;
+
+  for(const person of people){
+    person.skills=(person.skills||[]).filter(x=>x!==name);
+    for(const r of person.restrictions||[]){
+      r.processes=(r.processes||[]).filter(x=>x!==name);
+    }
+  }
+
+  const today=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0");
+  for(const [dayKey,rec] of Object.entries(days)){
+    if(dayKey<today)continue;
+    for(const st of rec.stages||[])delete st[name];
+  }
+
+  addLog(`Processo ${name} excluído do cadastro. Histórico anterior preservado.`);
+  persist();render();
+  notice(`Processo ${name} excluído. Os registros históricos anteriores continuam salvos.`,"ok")
+}
+function clearFutureSchedule(from){
+  const ap=activeProcesses();
+  for(let s=from;s<4;s++){
+    const clean={};
+    for(const [pr,name] of Object.entries(D().stages[s]||{})){
+      if(ap.includes(pr))clean[pr]=name;
+    }
+    D().stages[s]=clean;
+    D().confirmed[s]=false
+  }
+}
+function renderProcessManager(){
+  const active=processCatalog.filter(x=>x.active&&!x.deleted);
+  const inactive=processCatalog.filter(x=>!x.active&&!x.deleted);
+
+  $("#activeProcesses").innerHTML=
+    `<div class="process-heading">ATIVOS (${active.length})</div>`+
+    `<div class="process-chips">`+
+    active.map(p=>`<div class="process-chip">
+      <b>${p.name}</b>
+      <button class="danger remove-process" data-p="${p.name}">Desativar</button>
+      <button class="delete-process" data-p="${p.name}">Excluir</button>
+    </div>`).join("")+
+    `</div>`;
+
+  $("#inactiveProcesses").innerHTML=inactive.length?
+    `<div class="process-heading">INATIVOS / SALVOS</div>`+
+    `<div class="process-chips">`+
+    inactive.map(p=>`<div class="process-chip inactive">
+      <b>${p.name}</b>
+      <button class="light reactivate-process" data-p="${p.name}">Reativar</button>
+      <button class="delete-process" data-p="${p.name}">Excluir</button>
+    </div>`).join("")+
+    `</div>`:"";
+
+  document.querySelectorAll(".remove-process").forEach(b=>b.onclick=()=>deactivateProcess(b.dataset.p));
+  document.querySelectorAll(".reactivate-process").forEach(b=>b.onclick=()=>reactivateProcess(b.dataset.p));
+  document.querySelectorAll(".delete-process").forEach(b=>b.onclick=()=>deleteProcessPermanently(b.dataset.p));
+}
+
+// ---------- CORINGAS ----------
+function renderSupportControls(){
+  const optional=people.filter(isSupportPerson);
+  if(!optional.length){
+    $("#supportControls").innerHTML='<p class="muted">Nenhum apoio de linha cadastrado.</p>';
+    return;
+  }
+
+  $("#supportControls").innerHTML=optional.map(p=>{
+    const flags=STAGES.map((_,i)=>D().supportEnabled?.[p.name]?.[i]===true);
+    const auto=D().supportAuto?.[p.name]===true;
+    const selected=flags.map((v,i)=>v?STAGES[i]:null).filter(Boolean);
+
+    return `<div class="support-card ${(auto||selected.length)?"active":"inactive"}">
+      <div>
+        <b>${p.name}</b>
+        <div class="skills">${p.skills.length?p.skills.join(" • "):"Sem processo cadastrado"}</div>
+        <div class="skills">${p.role==="rotation"?"Apoio que pode rodiziar":"Apoio de linha / outra área"}</div>
+      </div>
+
+      <div>
+        <div class="support-schedule-title">Disponibilidade</div>
+        <div class="support-stage-buttons">
+          ${STAGES.map((t,i)=>`
+            <button type="button"
+              class="support-stage-btn ${flags[i]?"selected":""}"
+              data-n="${p.name}" data-s="${i}">
+              ${t} ${flags[i]?"✓":""}
+            </button>`).join("")}
+        </div>
+        <div class="support-note">
+          ${auto
+            ? "<b>Automático ligado:</b> o sistema pode usar este apoio de linha quando melhorar o rodízio. Mesmo com AUTO desligado, se faltar uma pessoa para cobrir todos os processos, o sistema tentará ativar o menor número possível de apoios de linha apenas nos horários necessários."
+            : selected.length
+              ? `Manual: ativo em ${selected.join(", ")}.`
+              : "Fora do rodízio em todos os horários."}
+        </div>
+      </div>
+
+      <div class="support-actions">
+        <button type="button" class="support-auto ${auto?"on":""}" data-n="${p.name}">
+          ${auto?"AUTO: LIGADO":"AUTO: DESLIGADO"}
+        </button>
+        <button type="button" class="light support-clear" data-n="${p.name}">Limpar horários</button>
+      </div>
+    </div>`
+  }).join("");
+
+  document.querySelectorAll(".support-stage-btn").forEach(b=>{
+    b.onclick=()=>toggleSupportStage(b.dataset.n,Number(b.dataset.s));
+  });
+  document.querySelectorAll(".support-auto").forEach(b=>{
+    b.onclick=()=>toggleSupportAuto(b.dataset.n);
+  });
+  document.querySelectorAll(".support-clear").forEach(b=>{
+    b.onclick=()=>clearSupportSchedule(b.dataset.n);
+  });
+}
+function toggleSupportAuto(name){
+  D().supportAuto[name]=!(D().supportAuto?.[name]===true);
+  addLog(`${name}: modo automático ${D().supportAuto[name]?"ligado":"desligado"}.`);
+  persist();
+  const rebuilt=rebuildFrom(stage,true);
+  if(rebuilt){
+    D().stages=rebuilt;
+    for(let i=stage;i<4;i++)D().confirmed[i]=false;
+    persist();
+  }
+  render();
+  notice(`${name}: modo automático ${D().supportAuto[name]?"ligado":"desligado"}.`,"ok");
+}
+function toggleSupportStage(name,s){
+  const arr=D().supportEnabled[name]||[false,false,false,false];
+  const old=arr[s]===true;
+  arr[s]=!old;
+  D().supportEnabled[name]=arr;
+
+  if(old){
+    for(const pr of Object.keys(D().stages[s]||{})){
+      if(D().stages[s][pr]===name)delete D().stages[s][pr];
+    }
+  }
+
+  addLog(`${name}: ${arr[s]?"disponível":"fora"} no horário ${STAGES[s]}.`);
+  persist();
+
+  const rebuilt=rebuildFrom(s,true);
+  if(rebuilt){
+    D().stages=rebuilt;
+    for(let i=s;i<4;i++)D().confirmed[i]=false;
+    persist();
+    render();
+    notice(`${name} ${arr[s]?"ativado":"desativado"} às ${STAGES[s]}.`,"ok");
+  }else{
+    render();
+    notice(`A seleção foi salva, mas não existe cobertura completa a partir de ${STAGES[s]}.`,"bad");
+  }
+}
+function clearSupportSchedule(name){
+  D().supportEnabled[name]=[false,false,false,false];
+  D().supportAuto[name]=false;
+
+  for(let s=0;s<4;s++){
+    for(const pr of Object.keys(D().stages[s]||{})){
+      if(D().stages[s][pr]===name)delete D().stages[s][pr];
+    }
+  }
+
+  addLog(`${name}: retirado do modo automático e de todos os horários.`);
+  persist();
+  const rebuilt=rebuildFrom(0,true);
+  if(rebuilt){D().stages=rebuilt;D().confirmed=[false,false,false,false];persist()}
+  render();
+  notice(`${name} ficou fora do rodízio em todos os horários.`,"ok");
+}
+// ---------- ANÁLISE DE RODÍZIO — LINHAS / SEMANA / MÊS ----------
+function dateKeyLocal(date){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+function addDays(date,amount){
+  const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  d.setDate(d.getDate()+amount);
+  return d
+}
+function mondayOfWeek(date){
+  const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  const offset=(d.getDay()+6)%7;
+  d.setDate(d.getDate()-offset);
+  return d
+}
+function processOfInRecord(name,s,record){
+  if(!record?.stages?.[s])return null;
+  const found=Object.entries(record.stages[s]).find(([,person])=>person===name);
+  return found?found[0]:null;
+}
+function metricsForPersonOnDay(person,dayKey){
+  const record=days[dayKey];
+  if(!record)return {distinct:0,repeats:0,stagesWorked:0,sequence:[]};
+
+  const sequence=STAGES
+    .map((_,s)=>processOfInRecord(person.name,s,record))
+    .filter(Boolean);
+
+  const distinct=new Set(sequence).size;
+  const repeats=Math.max(0,sequence.length-distinct);
+
+  return {distinct,repeats,stagesWorked:sequence.length,sequence};
+}
+function repetitionTotalForRange(person,startDate,endDate){
+  let repeats=0,daysWithSchedule=0;
+
+  for(let d=new Date(startDate);d<=endDate;d=addDays(d,1)){
+    const metrics=metricsForPersonOnDay(person,dateKeyLocal(d));
+    if(metrics.stagesWorked){
+      repeats+=metrics.repeats;
+      daysWithSchedule++;
+    }
+  }
+
+  return {repeats,daysWithSchedule};
+}
+function currentWeekRange(){
+  const base=new Date(key+"T12:00:00");
+  const start=mondayOfWeek(base);
+  return {start,end:addDays(start,6)};
+}
+function currentMonthRange(){
+  const base=new Date(key+"T12:00:00");
+  return {
+    start:new Date(base.getFullYear(),base.getMonth(),1),
+    end:new Date(base.getFullYear(),base.getMonth()+1,0)
+  };
+}
+function repeatClass(value){
+  if(value===0)return "repeat-good";
+  if(value<=3)return "repeat-mid";
+  return "repeat-high";
+}
+function ensureAnalysisControls(){
+  const select=$("#analysisPerson");
+  if(!select)return;
+
+  const previous=select.value;
+  select.innerHTML=people.map(p=>`<option value="${p.name}">${p.name}</option>`).join("");
+
+  if(previous&&people.some(p=>p.name===previous)){
+    select.value=previous;
+  }else{
+    const preferred=people[0];
+    if(preferred)select.value=preferred.name;
+  }
+}
+function chartDataFor(person,periodDays){
+  const end=new Date(key+"T12:00:00");
+  const start=addDays(end,-(periodDays-1));
+  const rows=[];
+
+  for(let d=new Date(start);d<=end;d=addDays(d,1)){
+    const dayKey=dateKeyLocal(d);
+    const metrics=metricsForPersonOnDay(person,dayKey);
+
+    rows.push({
+      dayKey,
+      label:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}),
+      distinct:metrics.distinct,
+      repeats:metrics.repeats,
+      stagesWorked:metrics.stagesWorked
+    });
+  }
+  return rows;
+}
+function renderLineSvg(rows){
+  const W=Math.max(760,rows.length*40+90);
+  const H=300;
+  const left=48,right=18,top=24,bottom=44;
+  const plotW=W-left-right;
+  const plotH=H-top-bottom;
+  const maxY=4;
+
+  const x=i=>left+(rows.length<=1?plotW/2:(i/(rows.length-1))*plotW);
+  const y=v=>top+plotH-(Math.max(0,Math.min(maxY,v))/maxY)*plotH;
+
+  let grid="";
+  for(let v=0;v<=4;v++){
+    grid+=`<line class="chart-grid" x1="${left}" y1="${y(v)}" x2="${W-right}" y2="${y(v)}"></line>`;
+    grid+=`<text class="chart-label" x="${left-10}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  }
+
+  const labelStep=Math.max(1,Math.ceil(rows.length/10));
+  const xLabels=rows.map((r,i)=>{
+    if(i%labelStep!==0&&i!==rows.length-1)return "";
+    return `<text class="chart-label" x="${x(i)}" y="${H-15}" text-anchor="middle">${r.label}</text>`;
+  }).join("");
+
+  const varietyPoints=rows.map((r,i)=>`${x(i)},${y(r.distinct)}`).join(" ");
+  const repeatPoints=rows.map((r,i)=>`${x(i)},${y(r.repeats)}`).join(" ");
+
+  const varietyDots=rows.map((r,i)=>
+    `<circle class="chart-variety-point" cx="${x(i)}" cy="${y(r.distinct)}" r="3.5">
+      <title>${r.label}: ${r.distinct} processo(s) diferente(s)</title>
+    </circle>`).join("");
+
+  const repeatDots=rows.map((r,i)=>
+    `<circle class="chart-repeat-point" cx="${x(i)}" cy="${y(r.repeats)}" r="3.5">
+      <title>${r.label}: ${r.repeats} repetição(ões)</title>
+    </circle>`).join("");
+
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de linhas de variedade e repetições">
+    ${grid}
+    <line class="chart-axis" x1="${left}" y1="${top}" x2="${left}" y2="${H-bottom}"></line>
+    <line class="chart-axis" x1="${left}" y1="${H-bottom}" x2="${W-right}" y2="${H-bottom}"></line>
+    ${xLabels}
+    <polyline class="chart-variety-line" points="${varietyPoints}"></polyline>
+    <polyline class="chart-repeat-line" points="${repeatPoints}"></polyline>
+    ${varietyDots}
+    ${repeatDots}
+  </svg>`;
+}
+function renderRepeatTables(){
+  const week=currentWeekRange();
+  const month=currentMonthRange();
+
+  const weeklyRows=people.map(person=>{
+    const result=repetitionTotalForRange(person,week.start,week.end);
+    return {name:person.name,...result};
+  }).sort((a,b)=>b.repeats-a.repeats||a.name.localeCompare(b.name));
+
+  const monthlyRows=people.map(person=>{
+    const result=repetitionTotalForRange(person,month.start,month.end);
+    return {name:person.name,...result};
+  }).sort((a,b)=>b.repeats-a.repeats||a.name.localeCompare(b.name));
+
+  $("#weeklyRepeatTable").innerHTML=`
+    <thead><tr><th>Pessoa</th><th>Repetições</th><th>Dias analisados</th></tr></thead>
+    <tbody>${weeklyRows.map(r=>`
+      <tr>
+        <td><b>${r.name}</b></td>
+        <td class="${repeatClass(r.repeats)}">${r.repeats}</td>
+        <td>${r.daysWithSchedule}</td>
+      </tr>`).join("")}</tbody>`;
+
+  $("#monthlyRepeatTable").innerHTML=`
+    <thead><tr><th>Pessoa</th><th>Repetições</th><th>Dias analisados</th></tr></thead>
+    <tbody>${monthlyRows.map(r=>`
+      <tr>
+        <td><b>${r.name}</b></td>
+        <td class="${repeatClass(r.repeats)}">${r.repeats}</td>
+        <td>${r.daysWithSchedule}</td>
+      </tr>`).join("")}</tbody>`;
+}
+function renderVarietyAnalysis(){
+  ensureAnalysisControls();
+
+  const select=$("#analysisPerson");
+  const periodSelect=$("#analysisPeriod");
+  const person=people.find(p=>p.name===select?.value)||people[0];
+
+  if(!person){
+    $("#varietySummary").innerHTML="";
+    $("#rotationLineChart").innerHTML='<p class="muted">Nenhuma pessoa cadastrada.</p>';
+    $("#weeklyRepeatTable").innerHTML="";
+    $("#monthlyRepeatTable").innerHTML="";
+    return;
+  }
+
+  const periodDays=Number(periodSelect?.value||7);
+  const rows=chartDataFor(person,periodDays);
+  const validDays=rows.filter(r=>r.stagesWorked>0);
+
+  const periodRepeats=validDays.reduce((sum,r)=>sum+r.repeats,0);
+  const avgDistinct=validDays.length
+    ? validDays.reduce((sum,r)=>sum+r.distinct,0)/validDays.length
+    : 0;
+
+  const week=currentWeekRange();
+  const month=currentMonthRange();
+  const weekData=repetitionTotalForRange(person,week.start,week.end);
+  const monthData=repetitionTotalForRange(person,month.start,month.end);
+
+  $("#varietySummary").innerHTML=`
+    <div class="variety-kpi"><span>Pessoa analisada</span><b>${person.name}</b></div>
+    <div class="variety-kpi"><span>Média de processos diferentes</span><b>${avgDistinct.toFixed(1)}/4</b></div>
+    <div class="variety-kpi"><span>Repetições no período</span><b>${periodRepeats}</b></div>
+    <div class="variety-kpi"><span>Repetições nesta semana</span><b>${weekData.repeats}</b></div>
+    <div class="variety-kpi"><span>Repetições neste mês</span><b>${monthData.repeats}</b></div>`;
+
+  $("#rotationLineChart").innerHTML=renderLineSvg(rows);
+  renderRepeatTables();
+}
+
+// ---------- DIAGNÓSTICO ----------
+function renderDiagnostics(){
+  const ap=activeProcesses(),out=[];
+  for(const p of people.filter(x=>!isSupportPerson(x)||STAGES.some((_,i)=>enabledForStage(x,i)))){
+    const activeSkills=p.skills.filter(x=>ap.includes(x));
+    if(!activeSkills.length)continue;
+    const seq=STAGES.map((_,s)=>procOf(p.name,s)).filter(Boolean);
+    if(seq.length===4&&new Set(seq).size===1&&activeSkills.length===1){
+      out.push(`<div class="diag warn"><strong>${p.name}: ${seq[0]} nos 4 horários</strong>É a única habilitação ativa cadastrada para essa pessoa.</div>`)
+    }
+  }
+  $("#diagnostics").innerHTML=out.join("")||'<div class="diag ok"><strong>Rodízio analisado</strong>O sistema está usando somente os processos atualmente ativos.</div>'
+}
+
+// ---------- RENDER ----------
+function render(){
+  const d=D(),ap=activeProcesses(),covered=ap.filter(pr=>d.stages[stage]?.[pr]).length;
+  $("#dayLabel").textContent=new Date(key+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+  $("#printDate").textContent=`Data: ${new Date(key+"T12:00:00").toLocaleDateString("pt-BR")}`;
+  const responsibleInput=$("#responsibleName");
+  if(responsibleInput && responsibleInput!==document.activeElement)responsibleInput.value=d.responsible||"";
+  const responsibleStatus=$("#responsibleStatus");
+  if(responsibleStatus)responsibleStatus.textContent=d.responsible?`Responsável: ${d.responsible}`:"Salvo por data";
+
+  $("#stats").innerHTML=[["Processos ativos",ap.length],["Cobertos",`${covered}/${ap.length}`],["Ativos no rodízio",people.filter(p=>activeForStage(p,stage)&&p.skills.some(x=>ap.includes(x))).length],["Apoio de linha",supportPeopleAtStage(d.stages[stage],stage).length],["Sem cobertura",(d.contingency?.[stage]||[]).length],["Fora/ausentes",people.filter(p=>isAway(p,stage)).length],["Restrições",people.reduce((n,p)=>n+(p.restrictions||[]).filter(r=>key>=r.start&&key<=r.end).length,0)]].map(([a,b])=>`<div class="stat"><span>${a}</span><b>${b}</b></div>`).join("");
+  $("#tabs").innerHTML=STAGES.map((t,i)=>`
+    <button class="tab ${i===stage?"active":""}" data-s="${i}" title="Selecionar ${t}. Clique no lápis para alterar a hora.">
+      <span class="tab-time">${t}</span>
+      <span class="tab-edit-time" data-edit-stage="${i}" role="button" tabindex="0" aria-label="Alterar horário ${t}" title="Alterar horário">✎</span>
+    </button>`).join("");
+  $("#grid").innerHTML=ap.map(pr=>{const n=d.stages[stage]?.[pr],prev=n&&stage?procOf(n,stage-1):null,rep=prev===pr;const miss=(d.contingency?.[stage]||[]).includes(pr);return `<div class="process ${miss?"contingency-missing":""}"><div class="proc">${pr}</div><div class="assigned">${n
+      ?n
+      :(miss?'<span class="bad">SEM COBERTURA</span>':'<span class="empty-assignment">—</span>')}</div>${n?`<span class="tag ${rep?"warn":""}">${rep?"Repetição necessária/avaliada":"Habilitado"}</span>`:""}<div class="meta">${n?`30 dias: ${historyCount(n,pr)} passagem(ns)`:(miss?"Contingência: posto sem operador habilitado.":"Revise habilitações/apoios de linha.")}</div><button class="light change" data-pr="${pr}">Alterar / sugestões</button></div>`}).join("");
+  renderTable();renderPeople();renderAway();renderProcessManager();renderSupportControls();renderBorrowed();renderVarietyAnalysis();renderDiagnostics();
+  $("#logs").innerHTML=logs.slice().reverse().slice(0,80).map(x=>`<div class="log">${x}</div>`).join("");
+  bindDynamic()
+}
+function renderTable(){
+  const ap=activeProcesses();
+  const visiblePeople=people.filter(p=>!isBorrowedPerson(p)||p.borrowedDate===key);
+  $("#dayTable").innerHTML=`<thead><tr><th>Pessoa</th>${STAGES.map(x=>`<th>${x}</th>`).join("")}<th>Status</th></tr></thead><tbody>`+
+  visiblePeople.map(p=>{
+    const cells=STAGES.map((_,s)=>{
+      const pr=procOf(p.name,s),pv=s?procOf(p.name,s-1):null;
+      const hasSchedule=Object.keys(D().stages[s]||{}).length>0;
+      const eligible=activeForStage(p,s)&&p.skills.some(x=>ap.includes(x));
+      const support=hasSchedule&&eligible&&!pr&&!isBorrowedPerson(p);
+      if(support)return `<td class="apoio-cell">APOIO DE LINHA</td>`;
+      if(isBorrowedPerson(p)&&Number(p.borrowedStage)===s&&!pr)return `<td class="borrowed-cell">EMPRESTADO</td>`;
+      return `<td class="${pr&&pr===pv?"repeat":""}">${pr||"—"}</td>`;
+    }).join("");
+    let status=p.status;
+    if(p.status==="Emprestado"){
+      status=p.statusMode==="single"
+        ?`Emprestado • ${STAGES[p.from]}`
+        :`Emprestado a partir de ${STAGES[p.from]}`;
+    }
+    if(isBorrowedPerson(p))status=`Emprestado • ${STAGES[p.borrowedStage]}`;
+    else{
+      const hasSchedule=Object.keys(D().stages[stage]||{}).length>0;
+      const supportNow=hasSchedule&&activeForStage(p,stage)&&p.skills.some(x=>ap.includes(x))&&!procOf(p.name,stage);
+      if(supportNow)status='<span class="status-support">Apoio de linha</span>';
+    }
+    return `<tr><td><b>${p.name}</b>${isBorrowedPerson(p)?'<div class="meta">Temporário</div>':''}</td>${cells}<td>${status}</td></tr>`
+  }).join("")+"</tbody>"
+}
+function renderPeople(){
+  $("#people").innerHTML=people.filter(p=>!isBorrowedPerson(p)).map(p=>{
+    const active=activeProcesses(),skillsActive=p.skills.filter(x=>active.includes(x)),skillsInactive=p.skills.filter(x=>!active.includes(x));
+    return `<div class="person"><div><b>${p.name}</b><div class="skills">${p.role==="normal"?"Equipe":p.role==="rotation"?"Apoio que pode rodiziar":"Apoio de linha / outra área"}</div></div>
+    <div class="skills">${skillsActive.length?skillsActive.join(" • "):"Sem habilitação ativa"}${skillsInactive.length?`<br><span class="muted">Inativos: ${skillsInactive.join(", ")}</span>`:""}</div>
+    <div class="rowbtn"><button class="light ep" data-n="${p.name}">Editar</button><button class="light sp" data-n="${p.name}">Status</button><button class="light rp" data-n="${p.name}">Restrição</button><button class="danger dp" data-n="${p.name}">×</button></div></div>`
+  }).join("")
+}
+function renderAway(){
+  let a=[];
+  people.filter(p=>!isBorrowedPerson(p)).forEach(p=>{
+    if(p.status!=="Presente"){
+      a.push(`<div class="away">
+        <div><b>${p.name} — ${p.status}</b><div class="meta">${
+          p.status==="Emprestado"&&p.statusMode==="single"
+            ?`Somente ${STAGES[p.from]}`
+            :`A partir de ${STAGES[p.from]}`
+        }</div></div>
+        <button class="light reset-status" data-n="${p.name}">Voltar a Presente</button>
+      </div>`);
+    }
+    (p.restrictions||[]).forEach((r,idx)=>{
+      if(key>=r.start&&key<=r.end){
+        a.push(`<div class="away">
+          <div><b>${p.name} — Restrição</b><div class="meta">${r.processes.join(", ")} • ${r.start} até ${r.end}${r.note?" • "+r.note:""}</div></div>
+          <button class="danger remove-restriction" data-n="${p.name}" data-i="${idx}">Remover</button>
+        </div>`);
+      }
+    });
+  });
+  $("#away").innerHTML=a.join("")||'<p class="muted">Nenhuma ausência ou restrição ativa.</p>'
+}
+function removeRestriction(name,index){
+  const p=people.find(x=>x.name===name);if(!p||!p.restrictions?.[index])return;
+  const removed=p.restrictions[index];
+  if(!confirm(`Remover a restrição de ${name} para ${removed.processes.join(", ")}?`))return;
+  p.restrictions.splice(index,1);
+  addLog(`${name}: restrição removida (${removed.processes.join(", ")}).`);
+  persist();render();
+  notice(`Restrição de ${name} removida.`,"ok");
+}
+function resetPersonStatus(name){
+  const p=people.find(x=>x.name===name);if(!p)return;
+  p.status="Presente";p.from=0;
+  addLog(`${name}: status alterado para Presente.`);
+  persist();render();
+  notice(`${name} voltou ao status Presente.`,"ok");
+}
+function timeToMinutesLocal(value){
+  const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(value||"").trim());
+  if(!m)return null;
+  return Number(m[1])*60+Number(m[2]);
+}
+function editStageTime(index){
+  const current=STAGES[index];
+  const input=prompt(`Novo horário para o ${index+1}º rodízio (HH:MM):`,current);
+  if(input===null)return;
+  const next=String(input).trim();
+  const minutes=timeToMinutesLocal(next);
+  if(minutes===null){
+    notice("Horário inválido. Use o formato HH:MM, por exemplo 08:20.","bad");
+    return;
+  }
+  if(STAGES.some((t,i)=>i!==index&&t===next)){
+    notice("Esse horário já está sendo usado em outro rodízio.","bad");
+    return;
+  }
+  const prev=index>0?timeToMinutesLocal(STAGES[index-1]):null;
+  const after=index<STAGES.length-1?timeToMinutesLocal(STAGES[index+1]):null;
+  if(prev!==null&&minutes<=prev){
+    notice(`O horário deve ser posterior a ${STAGES[index-1]}.`,"bad");
+    return;
+  }
+  if(after!==null&&minutes>=after){
+    notice(`O horário deve ser anterior a ${STAGES[index+1]}.`,"bad");
+    return;
+  }
+
+  const old=STAGES[index];
+  STAGES[index]=next;
+  persist();
+  addLog(`Horário do ${index+1}º rodízio alterado de ${old} para ${next}.`);
+  render();
+  notice(`Horário alterado: ${old} → ${next}.`,"ok");
+}
+
+function bindDynamic(){
+  document.querySelectorAll(".tab").forEach(b=>{
+    b.onclick=e=>{
+      if(e.target.closest(".tab-edit-time"))return;
+      stage=+b.dataset.s;render();
+    };
+    b.ondblclick=e=>{
+      if(e.target.closest(".tab-edit-time"))return;
+      e.preventDefault();editStageTime(+b.dataset.s);
+    };
+  });
+  const responsibleInput=$("#responsibleName");
+  if(responsibleInput){
+    responsibleInput.onchange=()=>{
+      D().responsible=responsibleInput.value.trim();
+      persist();
+      addLog(`Responsável do rodízio: ${D().responsible||"não informado"}.`);
+      const st=$("#responsibleStatus");
+      if(st)st.textContent=D().responsible?`Responsável: ${D().responsible}`:"Salvo por data";
+    };
+    responsibleInput.onblur=()=>{
+      const next=responsibleInput.value.trim();
+      if(D().responsible!==next){
+        D().responsible=next;persist();
+        const st=$("#responsibleStatus");
+        if(st)st.textContent=next?`Responsável: ${next}`:"Salvo por data";
+      }
+    };
+  }
+  document.querySelectorAll(".tab-edit-time").forEach(el=>{
+    el.onclick=e=>{e.preventDefault();e.stopPropagation();editStageTime(Number(el.dataset.editStage))};
+    el.onkeydown=e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();editStageTime(Number(el.dataset.editStage))}
+    };
+  });
+  document.querySelectorAll(".change").forEach(b=>b.onclick=()=>openChange(b.dataset.pr));
+  document.querySelectorAll(".ep").forEach(b=>b.onclick=()=>openPerson(b.dataset.n));
+  document.querySelectorAll(".sp").forEach(b=>b.onclick=()=>openStatus(b.dataset.n));
+  document.querySelectorAll(".rp").forEach(b=>b.onclick=()=>openRestriction(b.dataset.n));
+  document.querySelectorAll(".dp").forEach(b=>b.onclick=()=>removePerson(b.dataset.n));
+  document.querySelectorAll(".remove-restriction").forEach(b=>b.onclick=()=>removeRestriction(b.dataset.n,Number(b.dataset.i)));
+  document.querySelectorAll(".reset-status").forEach(b=>b.onclick=()=>resetPersonStatus(b.dataset.n))
+}
+
+// ---------- PESSOAS / HABILITAÇÕES ----------
+function checks(sk=[]){
+  return processCatalog.filter(pr=>!pr.deleted).map(pr=>`<label title="${pr.active?"Ativo":"Processo inativo"}"><input type="checkbox" value="${pr.name}" ${sk.includes(pr.name)?"checked":""}> ${pr.name}${pr.active?"":" (inativo)"}</label>`).join("")
+}
+function openPerson(n=""){
+  const p=people.find(x=>x.name===n);$("#personTitle").textContent=p?"Editar pessoa":"Nova pessoa";$("#oldName").value=n;$("#personName").value=p?.name||"";$("#personRole").value=p?.role||"normal";$("#skillChecks").innerHTML=checks(p?.skills||[]);$("#personDlg").showModal()
+}
+function savePerson(e){
+  e.preventDefault();
+  const old=$("#oldName").value,n=$("#personName").value.trim(),skills=[...document.querySelectorAll("#skillChecks input:checked")].map(x=>x.value);
+  if(!n){alert("Informe o nome.");return}
+  if(old){
+    const p=people.find(x=>x.name===old);if(!p)return;
+    p.name=n;p.skills=skills;p.role=$("#personRole").value;
+    for(const d of Object.values(days)){
+      d.supportEnabled=d.supportEnabled||{};
+      if(old!==n&&d.supportEnabled[old]){d.supportEnabled[n]=d.supportEnabled[old];delete d.supportEnabled[old]}
+      if(p.role==="normal"){delete d.supportEnabled[n];delete d.supportAuto?.[n]}
+      else{
+        if(!Array.isArray(d.supportEnabled[n]))d.supportEnabled[n]=[false,false,false,false];
+        d.supportAuto=d.supportAuto||{};
+        if(typeof d.supportAuto[n]!=="boolean")d.supportAuto[n]=($("#personRole").value==="rotation");
+      }
+      for(const s of d.stages||[])for(const pr of Object.keys(s||{}))if(s[pr]===old)s[pr]=n
+    }
+    addLog(`${n} atualizado. Habilitações: ${skills.length?skills.join(", "):"nenhuma"}.`)
+  }else{
+    people.push({name:n,skills,role:$("#personRole").value,status:"Presente",from:0,restrictions:[]});
+    if($("#personRole").value!=="normal")for(const d of Object.values(days)){
+      d.supportEnabled=d.supportEnabled||{};d.supportAuto=d.supportAuto||{};
+      d.supportEnabled[n]=[false,false,false,false];d.supportAuto[n]=($("#personRole").value==="rotation");
+    }
+    addLog(`${n} adicionado. Habilitações: ${skills.length?skills.join(", "):"nenhuma"}.`)
+  }
+  persist();$("#personDlg").close();render();notice(`${n} salvo com sucesso.`,"ok")
+}
+function removePerson(n){if(!confirm(`Remover ${n} da equipe ativa?`))return;people=people.filter(p=>p.name!==n);addLog(`${n} removido.`);persist();render()}
+function updateStatusModeUI(){
+  const isLoan=$("#status")?.value==="Emprestado";
+  const mode=$("#statusMode"),label=$("#statusModeLabel");
+  if(mode)mode.hidden=!isLoan;
+  if(label)label.hidden=!isLoan;
+}
+function openStatus(n){
+  statusName=n;
+  const p=people.find(x=>x.name===n);
+  $("#statusTitle").textContent=`Status — ${n}`;
+  $("#status").value=p.status||"Presente";
+  $("#statusFrom").innerHTML=STAGES.map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+  $("#statusFrom").value=Number(p.from??stage);
+  if($("#statusMode"))$("#statusMode").value=p.statusMode||"single";
+  updateStatusModeUI();
+  $("#statusDlg").showModal()
+}
+function saveStatus(e){
+  e.preventDefault();
+  const p=people.find(x=>x.name===statusName);
+  p.status=$("#status").value;
+  p.from=+$("#statusFrom").value;
+  p.statusMode=p.status==="Emprestado"?($("#statusMode")?.value||"single"):"from";
+
+  let detail=`a partir de ${STAGES[p.from]}`;
+  if(p.status==="Emprestado"&&p.statusMode==="single")detail=`somente às ${STAGES[p.from]}`;
+
+  addLog(`${p.name}: ${p.status} ${detail}`);
+  persist();
+  $("#statusDlg").close();
+  emergency()
+}
+function openRestriction(n){restrictName=n;const p=people.find(x=>x.name===n);$("#restrictionTitle").textContent=`Nova restrição — ${n}`;$("#restrictionChecks").innerHTML=checks(p.skills);document.querySelectorAll("#restrictionChecks input").forEach(x=>x.checked=false);$("#restrictionStart").value=key;$("#restrictionEnd").value=key;$("#restrictionNote").value="";$("#restrictionDlg").showModal()}
+function saveRestriction(e){e.preventDefault();const p=people.find(x=>x.name===restrictName),ps=[...document.querySelectorAll("#restrictionChecks input:checked")].map(x=>x.value),a=$("#restrictionStart").value,b=$("#restrictionEnd").value;if(!ps.length||!a||!b||b<a){alert("Selecione processo(s) e um período válido.");return}p.restrictions.push({processes:ps,start:a,end:b,note:$("#restrictionNote").value.trim()});addLog(`${p.name}: restrição em ${ps.join(", ")} de ${a} a ${b}`);persist();$("#restrictionDlg").close();emergency()}
+
+// ---------- ALTERAÇÃO MANUAL ----------
+function openChange(pr){
+  editing={pr,s:stage};$("#changeTitle").textContent=`Alterar ${pr} — ${STAGES[stage]}`;$("#changeCurrent").textContent=`Atual: ${D().stages[stage]?.[pr]||"sem cobertura"}`;
+  const cs=people.filter(p=>valid(p,pr,stage));$("#candidate").innerHTML=cs.map(p=>`<option value="${p.name}">${p.name}</option>`).join("");candidateInfo();$("#changeDlg").showModal()
+}
+function candidateInfo(){
+  if(!editing)return;const p=people.find(x=>x.name===$("#candidate").value);if(!p){$("#candidateInfo").textContent="Nenhum candidato disponível.";return}
+  const prev=editing.s?procOf(p.name,editing.s-1):null;$("#candidateInfo").innerHTML=`<b>${p.name}</b><br>Atual: ${procOf(p.name,editing.s)||"fora da grade"} • 30 dias em ${editing.pr}: ${historyCount(p.name,editing.pr)}${seven11(prev,editing.pr)?"<br><b>Preferência: evitar 7 ↔ 11 em sequência quando houver alternativa.</b>":""}`
+}
+function applyChange(e){
+  e.preventDefault();const name=$("#candidate").value;if(!name)return;
+  const counts={},totals={};for(const p of people){counts[p.name]={};totals[p.name]=0}
+  for(let i=0;i<editing.s;i++)for(const [pr,n] of Object.entries(D().stages[i]||{})){counts[n]??={};counts[n][pr]=(counts[n][pr]||0)+1;totals[n]=(totals[n]||0)+1}
+  const prev=editing.s?D().stages[editing.s-1]:null;
+  const sol=solveStage(editing.s,prev,counts,totals,variant,null,{name,process:editing.pr});
+  if(!sol){alert("Essa escolha não permite cobertura completa neste horário.");return}
+  D().stages[editing.s]=sol;addLog(`${name} fixado em ${editing.pr}; horário redistribuído.`);persist();$("#changeDlg").close();render();notice("Alteração aplicada e horário redistribuído.","ok")
+}
+
+// ---------- TEMA CLARO / ESCURO ----------
+function applyTheme(theme){
+  const dark=theme==="dark";
+  document.body.classList.toggle("dark-mode",dark);
+  const btn=$("#themeToggle");
+  if(btn)btn.textContent=dark?"☀️ Modo claro":"🌙 Modo escuro";
+  localStorage.setItem("sgro_demo_theme",dark?"dark":"light");
+}
+function toggleTheme(){
+  applyTheme(document.body.classList.contains("dark-mode")?"light":"dark");
+}
+
+// ---------- EVENTOS ----------
+$("#generate").onclick=()=>generate(false);
+if($("#alternative"))$("#alternative").onclick=()=>generate(true);
+if($("#emergency"))$("#emergency").onclick=emergency;
+$("#addPerson").onclick=()=>openPerson();
+$("#addProcessBtn").onclick=addProcess;
+$("#newProcessName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addProcess()}});
+$("#candidate").onchange=candidateInfo;
+$("#personForm").addEventListener("submit",savePerson);
+$("#statusForm").addEventListener("submit",saveStatus);
+if($("#status"))$("#status").addEventListener("change",updateStatusModeUI);
+$("#restrictionForm").addEventListener("submit",saveRestriction);
+$("#changeForm").addEventListener("submit",applyChange);
+document.querySelectorAll(".cancelDlg").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#confirm").onclick=()=>{D().confirmed=[true,true,true,true];addLog(`Escala de ${key} confirmada.`);render();notice("Escala do dia confirmada.","ok")};
+$("#printDay").onclick=()=>window.print();
+if($("#borrowPerson"))$("#borrowPerson").onclick=openBorrowDialog;
+if($("#cancelBorrow")){
+  $("#cancelBorrow").onclick=e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    const dlg=$("#borrowDlg");
+    if(dlg?.open)dlg.close();
+    return false;
+  };
+}
+if($("#borrowDlg")){
+  $("#borrowDlg").addEventListener("cancel",e=>{
+    e.preventDefault();
+    $("#borrowDlg").close();
+  });
+}
+if($("#borrowForm"))$("#borrowForm").onsubmit=saveBorrowedPerson;
+
+$("#themeToggle").onclick=toggleTheme;
+$("#analysisPerson").onchange=renderVarietyAnalysis;
+$("#analysisPeriod").onchange=renderVarietyAnalysis;
+function load(k){key=k;stage=0;D();persist();render()}
+$("#date").onchange=e=>load(e.target.value);
+$("#today").onclick=()=>{const k=dateKeyLocal(new Date());$("#date").value=k;load(k)};
+
+applyTheme(localStorage.getItem("sgro_demo_theme")==="dark"?"dark":"light");
+key=dateKeyLocal(new Date());$("#date").value=key;D();persist();render();
+
+</script>
+<script>
+/* SGRO 3.1 — camadas opcionais sobre o motor de rodízio preservado.
+   Sem APIs externas, sem bibliotecas, sem servidor e sem comunicação de rede. */
+(function(){
+  'use strict';
+  const extraKey='sgro_demo_extras';
+  const DATA=readExtras();
+  let historyCursor={date:'',index:-1};
+  let ignoreCapture=false;
+  let pendingLabel='Escala atualizada';
+  const $x=s=>document.querySelector(s);
+  const copy=x=>JSON.parse(JSON.stringify(x));
+  const H=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nowStr=()=>new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const loadLabel={light:'Leve',moderate:'Moderado',heavy:'Pesado'};
+  const loadWeight={light:1,moderate:2,heavy:3};
+
+  function readExtras(){
+    let saved={};
+    try{saved=JSON.parse(localStorage.getItem(extraKey)||'{}')}catch{}
+    const workload=saved.workload&&typeof saved.workload==='object'?saved.workload:{};
+    const oldHeavy=saved.heavy&&typeof saved.heavy==='object'?saved.heavy:{};
+    for(const pr of Object.keys(oldHeavy))if(!(pr in workload))workload[pr]=oldHeavy[pr]?'heavy':'light';
+    for(const pr of ['P01','P02','P05'])if(!(pr in workload))workload[pr]='heavy';
+    const accessibility=saved.accessibility&&typeof saved.accessibility==='object'
+      ? saved.accessibility
+      : {fontSize:100,contrast:false,motion:false,focus:true,symbols:false};
+    return {
+      workload,
+      history:saved.history&&typeof saved.history==='object'?saved.history:{},
+      accessibility,
+      energySaver:!!saved.energySaver
+    };
+  }
+  function saveExtras(){
+    try{localStorage.setItem(extraKey,JSON.stringify(DATA));return true}
+    catch(err){notice('Não foi possível salvar as preferências e o histórico. Verifique o espaço do navegador.','bad');return false}
+  }
+  function workloadClass(n){
+    const v=DATA.workload[String(n)];
+    return ['light','moderate','heavy'].includes(v)?v:'light';
+  }
+  function workloadWeight(n){return loadWeight[workloadClass(n)]||1}
+  const isHeavy=n=>workloadClass(n)==='heavy';
+  const isModerate=n=>workloadClass(n)==='moderate';
+  window.getProcessWorkloadWeight=workloadWeight;
+  function dayRevisions(){return DATA.history[key]||[]}
+  function snapshot(label){
+    return {
+      label:label||'Escala gerada',when:nowStr(),date:key,
+      stages:copy(D().stages),confirmed:copy(D().confirmed),
+      supportEnabled:copy(D().supportEnabled||{}),supportAuto:copy(D().supportAuto||{}),
+      processes:activeProcesses().slice(),
+      assigned:people.map(p=>({name:p.name,role:p.role})),
+      stageTimes:STAGES.slice(),
+    };
+  }
+  function scheduleSignature(stages){
+    return JSON.stringify((stages||[]).map(x=>Object.entries(x||{}).sort(([a],[b])=>a.localeCompare(b))));
+  }
+  function isScheduled(snap){return snap.stages?.some(a=>Object.keys(a||{}).length>0)}
+  function captureSchedule(label){
+    const current=snapshot(label);
+    if(!isScheduled(current))return;
+    const arr=DATA.history[key]||(DATA.history[key]=[]);
+    const sig=scheduleSignature(current.stages);
+    if(arr.some(x=>x===null))DATA.history[key]=arr.filter(Boolean);
+    const latest=DATA.history[key];
+    const previous=latest.length?latest[latest.length-1]:null;
+    if(previous&&scheduleSignature(previous.stages)===sig){
+      if(historyCursor.date!==key){historyCursor={date:key,index:latest.length-1}}
+      return;
+    }
+    latest.push(current);
+    if(latest.length>120)latest.splice(0,latest.length-120);
+    historyCursor={date:key,index:latest.length-1};
+    saveExtras();
+  }
+  function resetCursor(){
+    const arr=dayRevisions();
+    historyCursor={date:key,index:arr.length-1};
+  }
+  function findPreview(){
+    const a=dayRevisions();
+    if(historyCursor.date!==key)resetCursor();
+    if(!a.length)return null;
+    historyCursor.index=Math.max(0,Math.min(historyCursor.index,a.length-1));
+    return a[historyCursor.index];
+  }
+  function previewRows(rev){
+    const names=new Set(rev.assigned.map(p=>p.name));
+    for(const st of rev.stages)for(const n of Object.values(st||{}))names.add(n);
+    const rows=[];
+    for(const name of names){
+      const slots=rev.stages.map(s=>Object.entries(s||{}).find(([,n])=>n===name)?.[0]||'—');
+      if(slots.every(x=>x==='—'))continue;
+      rows.push(`<tr><th scope="row">${H(name)}</th>${slots.map(pr=>`<td class="${workloadClass(pr)}-cell">${H(pr)}</td>`).join('')}</tr>`);
+    }
+    return rows.join('');
+  }
+  function countValidAssignmentsForStage(s){
+    const procs=activeProcesses();
+    const avail=people.filter(p=>activeForStage(p,s));
+    if(!procs.length)return 0n;
+    if(avail.length<procs.length)return 0n;
+
+    const ordered=[...procs].sort((a,b)=>{
+      const ca=avail.filter(p=>valid(p,a,s)).length;
+      const cb=avail.filter(p=>valid(p,b,s)).length;
+      return ca-cb||a.localeCompare(b);
+    });
+
+    let states=new Map([[0n,1n]]);
+    for(const pr of ordered){
+      const next=new Map();
+      for(const [mask,count] of states){
+        for(let i=0;i<avail.length;i++){
+          const bit=1n<<BigInt(i);
+          if(mask&bit)continue;
+          if(!valid(avail[i],pr,s))continue;
+          const nm=mask|bit;
+          next.set(nm,(next.get(nm)||0n)+count);
+        }
+      }
+      if(!next.size)return 0n;
+      states=next;
+    }
+    let total=0n;
+    for(const count of states.values())total+=count;
+    return total;
+  }
+  function countDayVariations(){
+    let total=1n;
+    for(let s=0;s<STAGES.length;s++){
+      const n=countValidAssignmentsForStage(s);
+      if(n===0n)return 0n;
+      total*=n;
+    }
+    return total;
+  }
+  function formatBigCount(value){
+    const s=value.toString();
+    if(s.length<=18)return s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    const first=s.slice(0,3);
+    return `${first[0]},${first.slice(1)} × 10^${s.length-1}`;
+  }
+  function updateVariationCount(){
+    const el=$x('#variationCount');if(!el)return;
+    const total=countDayVariations();
+    el.textContent=total===0n
+      ? '0 combinações válidas'
+      : `${formatBigCount(total)} combinações válidas`;
+    el.title='Quantidade teórica de escalas completas possíveis com os processos ativos, habilitações, presença, apoios de linha e restrições atuais. Regras de preferência/fairness apenas ordenam essas opções.';
+    el.classList.toggle('no-variations',total===0n);
+  }
+
+  function updateHistoryUI(){
+    const items=dayRevisions();
+    if(historyCursor.date!==key)resetCursor();
+    const rev=findPreview();
+    if($x('#historyCounter'))$x('#historyCounter').textContent=items.length?`Opção ${historyCursor.index+1} de ${items.length}`:'Nenhuma opção salva';
+    if($x('#historyPrev'))$x('#historyPrev').disabled=items.length<2||historyCursor.index<=0;
+    if($x('#historyNext'))$x('#historyNext').disabled=items.length<2||historyCursor.index>=items.length-1;
+    if($x('#historyRestore'))$x('#historyRestore').disabled=true;
+    if($x('#historyInfo'))$x('#historyInfo').textContent=rev?`${rev.label} • ${rev.when}`:'Gere um rodízio para começar.';
+    if($x('#historyPreview'))$x('#historyPreview').innerHTML='';
+    updateVariationCount();
+  }
+  function loadHistoryRevision(index){
+    const items=dayRevisions();
+    if(!items.length)return false;
+    const i=Math.max(0,Math.min(items.length-1,index));
+    const rev=items[i];
+    const active=activeProcesses().slice().sort();
+    if(JSON.stringify(active)!==JSON.stringify((rev.processes||[]).slice().sort())){
+      notice('Essa opção usa outra lista de processos e não pode ser aplicada com a configuração atual.','bad');
+      return false
+    }
+    ignoreCapture=true;
+    D().stages=copy(rev.stages||[{},{},{},{}]);
+    D().confirmed=[false,false,false,false];
+    D().supportEnabled=copy(rev.supportEnabled||D().supportEnabled||{});
+    D().supportAuto=copy(rev.supportAuto||D().supportAuto||{});
+    D().contingency=[[],[],[],[]];
+    persist();
+    historyCursor={date:key,index:i};
+    render();
+    ignoreCapture=false;
+    updateHistoryUI();
+    notice(`Exibindo opção ${i+1} de ${items.length}.`,'ok');
+    return true
+  }
+  function previewMove(step){
+    const items=dayRevisions();
+    if(!items.length){notice('Ainda não há opções salvas neste dia.','bad');return}
+    if(historyCursor.date!==key)resetCursor();
+    const target=Math.max(0,Math.min(items.length-1,historyCursor.index+step));
+    if(target===historyCursor.index){
+      notice(step<0?'Você já está na primeira opção.':'Você já está na última opção.','ok');return
+    }
+    loadHistoryRevision(target);
+  }
+  function clearCurrentSchedule(){
+    const d=D();
+    const hasAny=(d.stages||[]).some(st=>Object.keys(st||{}).length>0);
+
+    if(!hasAny){
+      d.stages=[{},{},{},{}];
+      d.confirmed=[false,false,false,false];
+      d.contingency=[[],[],[],[]];
+      persist();
+      render();
+      notice('A escala já está zerada. Clique em “Gerar rodízio” para criar uma nova.','ok');
+      return;
+    }
+
+    // Guarda a escala anterior no histórico antes de zerar.
+    captureSchedule('Escala antes de zerar');
+
+    if(!confirm('Zerar a escala do dia? Todos os nomes serão removidos dos processos nos 4 horários. Pessoas, habilitações, processos e histórico serão mantidos.'))return;
+
+    ignoreCapture=true;
+    d.stages=[{},{},{},{}];
+    d.confirmed=[false,false,false,false];
+    d.contingency=[[],[],[],[]];
+
+    persist();
+    try{ stage=0; }catch{}
+    render();
+
+    ignoreCapture=false;
+    updateHistoryUI();
+
+    addLog(`Escala de ${key} zerada para iniciar novo rodízio.`);
+    notice('Escala zerada. Todos os nomes foram removidos. Agora clique em “Gerar rodízio”.','ok');
+  }
+  function resetDayHistory(){ clearCurrentSchedule() }
+  function restoreSelected(){ /* navegação agora aplica diretamente a opção */ }
+
+  function decorateWorkload(){
+    const active=activeProcesses();
+
+    document.querySelectorAll('#grid .process').forEach((card,i)=>{
+      const pr=active[i];if(!pr)return;
+      card.classList.remove('heavy-process','moderate-process','light-process');
+      card.classList.add(`${workloadClass(pr)}-process`);
+      card.dataset.load=workloadClass(pr);
+      card.setAttribute('aria-label',`${pr}, processo ${loadLabel[workloadClass(pr)]}`);
+    });
+
+    document.querySelectorAll('#dayTable tbody tr').forEach(row=>{
+      for(let c=1;c<=4;c++){
+        const cell=row.cells[c];if(!cell)continue;
+        cell.classList.remove('heavy-cell','moderate-cell','light-cell');
+        const pr=cell.textContent.trim();
+        if(active.includes(pr))cell.classList.add(`${workloadClass(pr)}-cell`);
+      }
+    });
+
+    ['#activeProcesses','#inactiveProcesses'].forEach(sel=>{
+      const box=$x(sel);if(!box)return;
+      box.querySelectorAll('.process-chip').forEach(chip=>{
+        const title=chip.querySelector('b');if(!title)return;
+        const pr=title.textContent.trim();
+        if(chip.querySelector('.workload-picker'))return;
+
+        const wrap=document.createElement('label');
+        wrap.className='workload-picker';
+        wrap.innerHTML=`<span>Carga</span><select aria-label="Carga do processo ${H(pr)}">
+          <option value="light">Leve</option>
+          <option value="moderate">Moderado</option>
+          <option value="heavy">Pesado</option>
+        </select>`;
+        const select=wrap.querySelector('select');
+        select.value=workloadClass(pr);
+        select.onchange=()=>{
+          DATA.workload[pr]=select.value;
+          saveExtras();
+          render();
+          notice(`${pr}: carga definida como ${loadLabel[select.value]}. O próximo rodízio considerará essa carga.`,'ok');
+        };
+        chip.appendChild(wrap);
+      });
+    });
+    applyAccessibleSymbols();
+  }
+  function updateInsights(){
+    const ap=activeProcesses();
+    const all=D().stages||[];
+    const covered=all.reduce((n,s)=>n+ap.filter(pr=>s&&s[pr]).length,0);
+    const total=ap.length*4;
+    const heavySlots=all.reduce((n,s)=>n+ap.filter(pr=>isHeavy(pr)&&s?.[pr]).length,0);
+    const weightedLoad=all.reduce((n,s)=>n+ap.filter(pr=>s?.[pr]).reduce((a,pr)=>a+workloadWeight(pr),0),0);
+    const support=all.reduce((n,assign,s)=>n+supportPeopleAtStage(assign,s).length,0);
+    const confirmed=D().confirmed.filter(Boolean).length;
+    $x('#insights').innerHTML=`
+      <div class="insight-item"><small>Cobertura do dia</small><b>${covered}/${total}</b><small>Vagas previstas nos quatro horários</small></div>
+      <div class="insight-item"><small>Horários confirmados</small><b>${confirmed}/4</b><small>Conferidos pela liderança</small></div>
+      <div class="insight-item h-alert"><small>Alocações em processos pesados</small><b>${heavySlots}</b><small>Postos destacados em vermelho</small></div>
+      <div class="insight-item"><small>Carga ponderada do dia</small><b>${weightedLoad}</b><small>Leve = 1 • moderado = 2 • pesado = 3</small></div>
+      <div class="insight-item"><small>Estágios de apoio de linha</small><b>${support}</b><small>Revezamento da equipe disponível</small></div>`;
+    const pill=$x('#dayState');
+    const complete=confirmed===4&&covered===total&&total>0;
+    pill.classList.toggle('complete',complete);
+    pill.textContent=complete?'Dia confirmado':confirmed?`${confirmed}/4 confirmados`:'Não confirmado';
+  }
+  function updateStageControls(){
+    const confirmed=!!D().confirmed[stage];
+    $x('#stageStatus').textContent=confirmed?`${STAGES[stage]} confirmado`:`${STAGES[stage]} ainda não confirmado`;
+    $x('#confirmStage').hidden=confirmed;
+    $x('#unlockStage').hidden=!confirmed;
+  }
+  function fullStage(s){return activeProcesses().every(pr=>!!D().stages?.[s]?.[pr]);}
+  function confirmStage(){
+    if(!activeProcesses().length||!fullStage(stage)){
+      notice(`Complete todos os processos às ${STAGES[stage]} antes de confirmar.`,'bad');return;
+    }
+    D().confirmed[stage]=true;persist();render();
+    addLog(`Horário ${STAGES[stage]} confirmado em ${key}.`);
+    notice(`Horário ${STAGES[stage]} confirmado.`,'ok');
+  }
+  function unlockStage(){
+    if(!confirm(`Liberar a edição do horário ${STAGES[stage]}?`))return;
+    D().confirmed[stage]=false;persist();render();
+    addLog(`Horário ${STAGES[stage]} liberado para edição.`);
+  }
+
+  // Decorator, without changing the solver, its scoring or the V2.10 generation routine.
+  const originalRender=render;
+  render=function(){
+    originalRender();
+    decorateWorkload();
+    updateInsights();
+    updateStageControls();
+    if(!ignoreCapture)captureSchedule(pendingLabel);
+    pendingLabel='Escala atualizada';
+    updateHistoryUI();
+  };
+  const originalGenerate=generate;
+  generate=function(other=false){
+    if(D().confirmed.some(Boolean)&&!confirm('Há horários confirmados. Gerar uma escala completa substituirá esses horários. Continuar?'))return;
+    pendingLabel=other?'Outra opção gerada':'Rodízio gerado';
+    originalGenerate(other);
+  };
+  // The old emergency button stored a direct function reference: rewire it.
+  const originalEmergency=emergency;
+  emergency=function(){
+    if(D().confirmed.slice(stage).some(Boolean)&&!confirm('A reorganização modificará horários já confirmados a partir do horário selecionado. Continuar?'))return;
+    pendingLabel=`Equipe reorganizada a partir de ${STAGES[stage]}`;
+    originalEmergency();
+  };
+  if($x('#emergency'))$x('#emergency').onclick=()=>emergency();
+  // Block manual changes in a confirmed stage, unless the user explicitly unlocks.
+  $x('#changeForm').removeEventListener('submit',applyChange);
+  $x('#changeForm').addEventListener('submit',function(e){
+    if(D().confirmed[editing?.s]){
+      e.preventDefault();notice('Esse horário está confirmado. Clique em “Editar horário” antes de alterar.','bad');return;
+    }
+    pendingLabel=`Troca manual às ${STAGES[editing?.s]||''}`;
+    applyChange(e);
+  });
+  // The core confirmation button normally marks even uncovered stages as confirmed.
+  $x('#confirm').onclick=function(){
+    if(!activeProcesses().length||STAGES.some((_,s)=>!fullStage(s))){
+      notice('Há processos sem cobertura. Revise a escala antes de confirmar o dia.','bad');return;
+    }
+    D().confirmed=[true,true,true,true];persist();render();addLog(`Escala de ${key} confirmada.`);
+    notice('Todos os horários do dia foram confirmados.','ok');
+  };
+
+  function beginPrint(title,subtitle,content){
+    const root=$x('#printRoot');
+    if(!root){
+      notice('Área de impressão não encontrada.','bad');
+      return;
+    }
+
+    root.innerHTML=`<div class="print-sheet"><h1>${H(title)}</h1>${subtitle?`<p class="print-subtitle">${subtitle}</p>`:''}${content}</div>`;
+    root.setAttribute('aria-hidden','false');
+    root.style.display='block';
+
+    document.body.classList.remove('print-day','print-report');
+    document.body.classList.add('print-report','is-printing');
+
+    // Chrome/Android pode abrir a prévia antes do DOM terminar de redesenhar.
+    // Dois frames + pequeno atraso garantem que o conteúdo exista na prévia.
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        setTimeout(()=>{
+          try{window.print()}
+          catch(err){
+            document.body.classList.remove('print-report','is-printing');
+            notice('Não foi possível abrir a impressão neste navegador.','bad');
+          }
+        },180);
+      });
+    });
+  }
+  function printSchedule(){
+    const ap=activeProcesses();
+    if(!ap.length||!D().stages.some(s=>ap.some(pr=>s?.[pr]))){
+      notice('Gere o rodízio do dia antes de imprimir.','bad');return;
+    }
+    const rows=[];
+    for(const person of people){
+      const slots=STAGES.map((_,s)=>{
+        const pr=procOf(person.name,s);
+        if(pr)return pr;
+        const canSupport=activeForStage(person,s)&&person.skills.some(pr=>ap.includes(pr));
+        if(person.role==='borrowed'&&Number(person.borrowedStage)===s)return 'EMPRESTADO';
+        return canSupport?'APOIO DE LINHA':'—';
+      });
+      if(slots.every(x=>x==='—'))continue;
+      const supportNow=activeForStage(person,stage)&&person.skills.some(pr=>ap.includes(pr))&&!procOf(person.name,stage);
+      const status=supportNow?'Apoio de linha':person.status;
+      rows.push(`<tr><th>${H(person.name)}</th>${slots.map(x=>`<td class="${activeProcesses().includes(x)?workloadClass(x)+'-cell':''}">${H(x)}</td>`).join('')}<td>${H(status)}</td></tr>`);
+    }
+    const dayString=new Date(key+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    beginPrint('Visão do dia',`${H(dayString)} • Responsável: ${H(D().responsible||'não informado')} • ${D().confirmed.every(Boolean)?'Dia confirmado':'Aguardando conferência'}`,
+      `<table><thead><tr><th>Pessoa</th>${STAGES.map(t=>`<th>${t}</th>`).join('')}<th>Status</th></tr></thead><tbody>${rows.join('')}</tbody></table>`);
+  }
+  $x('#printDay').onclick=printSchedule;
+  window.addEventListener('afterprint',()=>{
+    // Não apagamos o conteúdo aqui: alguns navegadores disparam afterprint
+    // enquanto a prévia ainda está renderizando.
+    setTimeout(()=>{
+      document.body.classList.remove('print-day','print-report','is-printing');
+      const root=$x('#printRoot');
+      if(root)root.style.display='none';
+    },800);
+  });
+
+  function currentDayVarietyRows(){
+    const ap=activeProcesses();
+    return people.map(person=>{
+      const seq=STAGES.map((_,s)=>procOf(person.name,s)).filter(Boolean);
+      const distinct=[...new Set(seq)];
+      const activeSkills=person.skills.filter(pr=>ap.includes(pr));
+      return {
+        person,
+        seq,
+        distinct,
+        count:distinct.length,
+        pct:distinct.length*25,
+        potential:Math.min(4,activeSkills.length),
+        reached:activeSkills.length>0&&distinct.length>=Math.min(4,activeSkills.length)
+      };
+    }).filter(x=>x.seq.length||activeForStage(x.person,0));
+  }
+  function varietySteps(count){
+    const n=Math.max(0,Math.min(4,Number(count)||0));
+    return 'ABCD'.slice(0,n) || '—';
+  }
+
+  function renderVarietyBars(){
+    const rows=currentDayVarietyRows();
+    const avg=rows.length?rows.reduce((a,r)=>a+r.count,0)/rows.length:0;
+    const full=rows.filter(r=>r.count===4).length;
+    const reached=rows.filter(r=>r.reached).length;
+    const avgSteps=varietySteps(Math.round(avg));
+
+    $x('#varietySummary').innerHTML=`
+      <div class="variety-kpi">
+        <span>Média de variedade</span>
+        <b>${avgSteps}</b>
+        <small>${avg.toFixed(1)} processo(s) diferentes em média</small>
+      </div>
+      <div class="variety-kpi"><span>Completaram ABCD</span><b>${full}</b></div>
+      <div class="variety-kpi"><span>No limite das habilitações</span><b>${reached}</b></div>
+      <div class="variety-kpi"><span>Pessoas analisadas</span><b>${rows.length}</b></div>`;
+
+    const W=Math.max(820,rows.length*92+90);
+    const Hh=330;
+    const L=50,R=18,T=34,B=86;
+    const plot=Hh-T-B;
+    const stepH=plot/4;
+    const band=(W-L-R)/Math.max(1,rows.length);
+    const barW=Math.min(56,band*.66);
+
+    // Eixo lateral agora mostra os próprios degraus A/B/C/D.
+    let grid='';
+    const levels=[
+      {v:0,label:'—'},
+      {v:1,label:'A'},
+      {v:2,label:'B'},
+      {v:3,label:'C'},
+      {v:4,label:'D'}
+    ];
+
+    const y=v=>T+plot-(v/4)*plot;
+
+    for(const level of levels){
+      grid+=`<line class="bar-grid" x1="${L}" y1="${y(level.v)}" x2="${W-R}" y2="${y(level.v)}"></line>`;
+      grid+=`<text class="bar-axis-label" x="${L-10}" y="${y(level.v)+4}" text-anchor="end">${level.label}</text>`;
+    }
+
+    const bars=rows.map((r,i)=>{
+      const x=L+i*band+(band-barW)/2;
+      const name=H(r.person.name.length>12?r.person.name.slice(0,11)+'…':r.person.name);
+      const steps=varietySteps(r.count);
+      const filled=Math.max(0,Math.min(4,r.count));
+
+      // Barra segmentada: cada bloco representa A, B, C ou D.
+      let segments='';
+      for(let level=1;level<=4;level++){
+        const segY=T+plot-level*stepH+3;
+        const segH=Math.max(8,stepH-6);
+        const active=level<=filled;
+        const letter='ABCD'[level-1];
+        segments+=`
+          <rect class="employee-bar-segment ${active?'segment-active':'segment-empty'}"
+                x="${x}" y="${segY}" width="${barW}" height="${segH}" rx="6">
+            <title>${H(r.person.name)} — ${letter}: ${active?'atingido':'não atingido'}</title>
+          </rect>
+          <text class="segment-letter ${active?'segment-letter-active':'segment-letter-empty'}"
+                x="${x+barW/2}" y="${segY+segH/2+4}" text-anchor="middle">${letter}</text>`;
+      }
+
+      return `<g>
+        ${segments}
+        <text class="bar-value" x="${x+barW/2}" y="${T-10}" text-anchor="middle">${steps}</text>
+        <text class="bar-axis-label" x="${x+barW/2}" y="${Hh-53}" text-anchor="middle">${name}</text>
+        <text class="bar-percent" x="${x+barW/2}" y="${Hh-35}" text-anchor="middle">${r.pct}%</text>
+      </g>`;
+    }).join('');
+
+    $x('#varietyBarChart').innerHTML=`
+      <svg viewBox="0 0 ${W} ${Hh}" role="img"
+           aria-label="Variedade por pessoa com degraus A, B, C e D">
+        ${grid}${bars}
+      </svg>`;
+
+    $x('#varietyDetails').innerHTML=rows.map(r=>`
+      <div class="variety-detail">
+        <b>${H(r.person.name)}</b>
+        <span>${varietySteps(r.count)} • ${r.pct}%</span>
+        <small>
+          ${r.count===1?'A = 1 processo diferente':
+            r.count===2?'AB = 2 processos diferentes':
+            r.count===3?'ABC = 3 processos diferentes':
+            r.count===4?'ABCD = 4 processos diferentes':
+            'Sem processo no dia'}
+          ${r.distinct.length?` • ${H(r.distinct.join(' → '))}`:''}
+          ${r.reached&&r.potential<4?' • limite das habilitações':''}
+        </small>
+      </div>`).join('');
+  }
+  function printAnalysis(){
+    renderVarietyBars();
+    beginPrint('Análise do rodízio — variedade por pessoa',`Data ${H(key)} • métrica de variedade, não de desempenho`,
+      `${$x('#varietySummary').outerHTML}${$x('#varietyBarChart').innerHTML}<div class="print-details">${$x('#varietyDetails').innerHTML}</div>`);
+  }
+  $x('#printAnalytics').onclick=printAnalysis;
+  // Helpers to create downloads without any request or server.
+  function download(name,mime,content){
+    const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  const csvQuote=v=>{
+    let s=String(v??'');
+    if(/^[=+@\t\r]/.test(s))s="'"+s; // spreadsheet formula injection protection
+    return '"'+s.replace(/"/g,'""')+'"';
+  };
+  function csvText(rows){return '\uFEFF'+rows.map(row=>row.map(csvQuote).join(';')).join('\r\n')+'\r\n'}
+  function exportDay(){
+    const rows=[['Data','Pessoa',...STAGES,'Status']];
+    const ap=activeProcesses();
+    for(const p of people){
+      const cells=STAGES.map((_,s)=>procOf(p.name,s)||(activeForStage(p,s)&&p.skills.some(pr=>ap.includes(pr))?'APOIO':'—'));
+      if(cells.every(c=>c==='—'))continue;
+      rows.push([key,p.name,...cells,p.status]);
+    }
+    download(`rodizio-${key}.csv`,'text/csv;charset=utf-8',csvText(rows));
+  }
+  function exportAnalytics(){
+    const rows=[['Pessoa','Data','Processos diferentes','Percentual','Sequência']];
+    currentDayVarietyRows().forEach(r=>rows.push([r.person.name,key,r.count,`${r.pct}%`,r.distinct.join(' > ')]));
+    download(`analise-rodizio-${key}.csv`,'text/csv;charset=utf-8',csvText(rows));
+  }
+  function exportBackup(){
+    // A backup may contain people, work restrictions and attendance; show disclosure.
+    if(!confirm('O backup inclui nomes e possíveis informações pessoais da equipe. Guarde-o apenas em local autorizado. Deseja exportar?'))return;
+    download(`rodizio-backup-${key}.json`,'application/json;charset=utf-8',JSON.stringify({
+      schema:'rodizio-pro-backup',version:300,exportedAt:new Date().toISOString(),
+      state:{people,days,logs,processCatalog},extras:DATA
+    },null,2));
+  }
+  async function importBackup(file){
+    if(!file)return;
+    if(file.size>5*1024*1024){notice('Arquivo muito grande (limite: 5 MB).','bad');return}
+    try{
+      const content=await file.text();const data=JSON.parse(content);
+      if(data.schema!=='rodizio-pro-backup'||!Array.isArray(data.state?.people)||!Array.isArray(data.state?.processCatalog)||!data.state?.days||typeof data.state.days!=='object'||!data.extras?.heavy||!data.extras?.history){
+        throw new Error('Backup não reconhecido ou incompleto');
+      }
+      const safeName=/^[\p{L}\p{N} _.-]{1,60}$/u;
+      const safeProcess=/^[\p{L}\p{N} _.-]{1,24}$/u;
+      if(data.state.people.length>120||data.state.processCatalog.length>100||Object.keys(data.state.days).length>1500)
+        throw new Error('Backup excede os limites de tamanho dos cadastros');
+      if(data.state.people.some(p=>!p||typeof p.name!=='string'||!safeName.test(p.name)||!Array.isArray(p.skills)))
+        throw new Error('Backup possui nomes ou habilitações inválidos');
+      if(data.state.processCatalog.some(p=>!p||typeof p.name!=='string'||!safeProcess.test(p.name)))
+        throw new Error('Backup possui processos inválidos');
+      const stateJSON=JSON.stringify(data.state);
+      if(stateJSON.includes('<')||stateJSON.includes('>')||/javascript:/i.test(stateJSON))
+        throw new Error('Backup contém caracteres não permitidos');
+      if(!confirm('Importar substituirá os dados locais atuais. Faça um backup antes. Continuar?'))return;
+      localStorage.setItem('sgro_demo_state',JSON.stringify(data.state));
+      localStorage.setItem(extraKey,JSON.stringify(data.extras));
+      location.reload();
+    }catch(err){notice(`Falha ao importar: ${H(err.message)}.`,'bad')}
+    finally{$x('#backupFile').value=''}
+  }
+  if($x('#exportDayCSV'))$x('#exportDayCSV').onclick=exportDay;
+  if($x('#exportAnalyticsCsv'))$x('#exportAnalyticsCsv').onclick=exportAnalytics;
+  if($x('#exportBackup'))$x('#exportBackup').onclick=exportBackup;
+  if($x('#importBackup')&&$x('#backupFile'))$x('#importBackup').onclick=()=>$x('#backupFile').click();
+  if($x('#backupFile'))$x('#backupFile').onchange=e=>importBackup(e.target.files?.[0]);
+
+  // Historical trend: average repetitions per day with recorded assignments, not missing days as zeros.
+  function aggregateTrend(){
+    const person=people.find(p=>p.name===$x('#analysisPerson')?.value)||people[0];
+    if(!person){$x('#aggregateChart').innerHTML='';return}
+    const d={person};
+    const base=new Date(key+'T12:00:00'),month=$x('#aggregateMode').value==='month';
+    const groups=[];
+    if(month){
+      for(let i=5;i>=0;i--){
+        const start=new Date(base.getFullYear(),base.getMonth()-i,1);
+        const end=new Date(start.getFullYear(),start.getMonth()+1,0);
+        groups.push({label:start.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}),start,end});
+      }
+    }else{
+      const monday=mondayOfWeek(base);
+      for(let i=7;i>=0;i--){
+        const start=addDays(monday,-7*i);const end=addDays(start,6);
+        groups.push({label:start.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),start,end});
+      }
+    }
+    const series=groups.map(g=>({label:g.label,...repetitionTotalForRange(d.person,g.start,g.end)}));
+    const present=series.filter(x=>x.daysWithSchedule>0);
+    if(!present.length){$x('#aggregateChart').innerHTML='<p class="muted">Sem registros anteriores suficientes para este relatório.</p>';return}
+    const vals=series.map(x=>x.daysWithSchedule?x.repeats/x.daysWithSchedule:null);
+    const max=Math.max(1,...vals.filter(x=>x!==null));
+    const W=680,Hg=165,L=36,R=20,T=13,B=32;
+    const x=i=>L+i*(W-L-R)/(vals.length-1);
+    const y=v=>T+(max-v)*(Hg-T-B)/max;
+    const lines=[0,1,2,3,4].map(i=>{
+      const value=i*max/4;
+      return `<line x1="${L}" y1="${y(value)}" x2="${W-R}" y2="${y(value)}" stroke="#d9e2ec"/><text x="${L-5}" y="${y(value)+4}" text-anchor="end" fill="#6b7c90" font-size="10">${value.toFixed(1)}</text>`;
+    });
+    let segments=[],segment=[];
+    vals.forEach((v,i)=>{if(v===null){if(segment.length>1)segments.push(segment);segment=[]}else segment.push(`${x(i)},${y(v)}`)});
+    if(segment.length>1)segments.push(segment);
+    const dots=vals.map((v,i)=>v===null?'':`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#245dec"><title>${groups[i].label}: ${v.toFixed(2)} repetições por dia em ${series[i].daysWithSchedule} dia(s)</title></circle>`).join('');
+    $x('#aggregateChart').innerHTML=`<svg viewBox="0 0 ${W} ${Hg}" role="img" aria-label="Média de repetições por dia com registros">${lines.join('')}
+      ${segments.map(seg=>`<polyline fill="none" stroke="#245dec" stroke-width="3" points="${seg.join(' ')}"/>`).join('')}
+      ${dots}${groups.map((g,i)=>`<text x="${x(i)}" y="${Hg-7}" text-anchor="middle" fill="#718199" font-size="10">${g.label}</text>`).join('')}</svg>
+      <p class="muted">Média de repetições por dia registrado. Os períodos sem escala ficam sem pontos.</p>`;
+  }
+  const oldRenderVariety=renderVarietyAnalysis;
+  renderVarietyAnalysis=function(){
+    // Mantém as tabelas semanal/mensal do motor estável e substitui apenas a visualização principal.
+    oldRenderVariety();
+    renderVarietyBars();
+    aggregateTrend();
+  };
+  if($x('#analysisPerson'))$x('#analysisPerson').onchange=aggregateTrend;
+  if($x('#aggregateMode'))$x('#aggregateMode').onchange=aggregateTrend;
+  const rendered=render;
+  render=function(){
+    rendered();
+    renderVarietyBars();
+    aggregateTrend();
+  };
+
+
+  function printScale(){
+    const ap=activeProcesses();
+    const assign=D().stages[stage]||{};
+    const rows=ap.map(pr=>`<tr><td class="${workloadClass(pr)}-cell">${H(pr)}</td><td>${H(assign[pr]||'SEM COBERTURA')}</td></tr>`).join('');
+    beginPrint(`Escala por horário — ${STAGES[stage]}`,`Data ${H(key)} • Responsável: ${H(D().responsible||'não informado')}`,
+      `<table><thead><tr><th>Processo</th><th>Pessoa</th></tr></thead><tbody>${rows}</tbody></table>`);
+  }
+  function printWeekly(){
+    beginPrint('Repetições — semana atual',`Data de referência ${H(key)}`,$x('#weeklyRepeatTable').outerHTML);
+  }
+  function printMonthly(){
+    beginPrint('Repetições — mês atual',`Data de referência ${H(key)}`,$x('#monthlyRepeatTable').outerHTML);
+  }
+  function printTrend(){
+    beginPrint('Tendência histórica de repetições',`Pessoa: ${H($x('#analysisPerson')?.value||'Equipe')} • referência ${H(key)}`,
+      $x('#aggregateChart').innerHTML);
+  }
+  function printLogs(){
+    const items=logs.slice().reverse();
+    beginPrint('Registro de alterações',`Até ${H(new Date().toLocaleString('pt-BR'))}`,
+      `<table><thead><tr><th>Registro</th></tr></thead><tbody>${items.map(x=>`<tr><td>${H(x)}</td></tr>`).join('')}</tbody></table>`);
+  }
+  if($x('#printScale'))$x('#printScale').onclick=printScale;
+  if($x('#printWeekly'))$x('#printWeekly').onclick=printWeekly;
+  if($x('#printMonthly'))$x('#printMonthly').onclick=printMonthly;
+  if($x('#printTrend'))$x('#printTrend').onclick=printTrend;
+  if($x('#printLogs'))$x('#printLogs').onclick=printLogs;
+
+  if($x('#clearLogs'))$x('#clearLogs').onclick=()=>{
+    if(!logs.length){notice('O registro já está vazio.','ok');return}
+    if(!confirm('Limpar todo o registro de alterações? Essa ação não altera as escalas salvas.'))return;
+    logs.length=0;
+    persist();
+    render();
+    notice('Registro de alterações limpo.','ok');
+  };
+
+  function applyAccessibleSymbols(){
+    document.body.classList.toggle('a11y-symbols',!!DATA.accessibility.symbols);
+    document.querySelectorAll('#grid .process .proc').forEach(el=>{
+      const pr=el.childNodes[0]?.textContent?.trim()||el.textContent.trim();
+      let badge=el.querySelector('.load-symbol');
+      if(!DATA.accessibility.symbols){if(badge)badge.remove();return}
+      if(!badge){badge=document.createElement('span');badge.className='load-symbol';el.appendChild(badge)}
+      badge.textContent=workloadClass(pr)==='heavy'?'P':workloadClass(pr)==='moderate'?'M':'L';
+      badge.setAttribute('aria-label',loadLabel[workloadClass(pr)]);
+    });
+  }
+  function applyAccessibility(){
+    const a=DATA.accessibility;
+    document.documentElement.style.fontSize=`${Number(a.fontSize)||100}%`;
+    document.body.classList.toggle('a11y-contrast',!!a.contrast);
+    document.body.classList.toggle('a11y-reduce-motion',!!a.motion);
+    document.body.classList.toggle('a11y-focus',!!a.focus);
+    document.body.classList.toggle('energy-saver',!!DATA.energySaver);
+    document.documentElement.classList.toggle('energy-saver-root',!!DATA.energySaver);
+    if($x('#energySaver')){
+      $x('#energySaver').setAttribute('aria-pressed',String(!!DATA.energySaver));
+      $x('#energySaver').classList.toggle('energy-on',!!DATA.energySaver);
+      $x('#energySaver').textContent=DATA.energySaver?'⚡ Economia ligada':'⚡ Economia';
+      $x('#energySaver').title=DATA.energySaver
+        ? 'Modo econômico visual ligado: sem animações, gradientes, sombras e efeitos de transparência.'
+        : 'Ativar interface econômica com menos efeitos visuais.';
+    }
+    if($x('#a11yFontSize'))$x('#a11yFontSize').value=String(a.fontSize||100);
+    if($x('#a11yContrast'))$x('#a11yContrast').checked=!!a.contrast;
+    if($x('#a11yMotion'))$x('#a11yMotion').checked=!!a.motion;
+    if($x('#a11yFocus'))$x('#a11yFocus').checked=!!a.focus;
+    if($x('#a11ySymbols'))$x('#a11ySymbols').checked=!!a.symbols;
+    applyAccessibleSymbols();
+  }
+  if($x('#accessibilityBtn'))$x('#accessibilityBtn').onclick=()=>{$x('#accessibilityDlg').showModal();applyAccessibility()};
+  if($x('#a11yFontSize'))$x('#a11yFontSize').onchange=e=>{DATA.accessibility.fontSize=Number(e.target.value);saveExtras();applyAccessibility()};
+  if($x('#a11yContrast'))$x('#a11yContrast').onchange=e=>{DATA.accessibility.contrast=e.target.checked;saveExtras();applyAccessibility()};
+  if($x('#a11yMotion'))$x('#a11yMotion').onchange=e=>{DATA.accessibility.motion=e.target.checked;saveExtras();applyAccessibility()};
+  if($x('#a11yFocus'))$x('#a11yFocus').onchange=e=>{DATA.accessibility.focus=e.target.checked;saveExtras();applyAccessibility()};
+  if($x('#a11ySymbols'))$x('#a11ySymbols').onchange=e=>{DATA.accessibility.symbols=e.target.checked;saveExtras();render();applyAccessibility()};
+  if($x('#resetAccessibility'))$x('#resetAccessibility').onclick=()=>{
+    DATA.accessibility={fontSize:100,contrast:false,motion:false,focus:true,symbols:false};
+    saveExtras();applyAccessibility();render();
+  };
+  if($x('#energySaver'))$x('#energySaver').onclick=()=>{
+    DATA.energySaver=!DATA.energySaver;
+    saveExtras();applyAccessibility();
+    notice(`Modo economia ${DATA.energySaver?'ligado':'desligado'}. Ele reduz efeitos visuais e animações; não controla o consumo elétrico do computador.`,'ok');
+  };
+  applyAccessibility();
+
+
+  // Navegação interna por páginas — mantém um único arquivo/origem para preservar localStorage.
+  const pageIds=['operacao','equipe','processos','relatorios','dashboard','registro'];
+  function normalizePage(page){
+    if(page==='escala'||page==='visao')return 'operacao';
+    if(page==='apoio'||page==='coringas'||page==='apoios de linha')return 'equipe';
+    if(page==='painel')return 'dashboard';
+    if(page==='historico')return 'registro';
+    return pageIds.includes(page)?page:'operacao';
+  }
+  function setAppPage(page,{updateHash=true,focus=false}={}){
+    const target=normalizePage(page);
+    document.querySelectorAll('[data-page-view]').forEach(view=>{
+      const active=view.dataset.pageView===target;
+      view.classList.toggle('active',active);
+      view.hidden=!active;
+    });
+    document.querySelectorAll('.page-nav [data-page]').forEach(link=>{
+      const active=link.dataset.page===target;
+      link.classList.toggle('active',active);
+      link.setAttribute('aria-selected',String(active));
+      if(active)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+    try{localStorage.setItem('sgro_demo_current_page',target)}catch{}
+    if(updateHash&&location.hash!==`#${target}`){
+      history.replaceState(null,'',`#${target}`);
+    }
+    if(focus){
+      const view=document.querySelector(`[data-page-view="${target}"]`);
+      const heading=view?.querySelector('h2,h1');
+      if(heading){
+        heading.setAttribute('tabindex','-1');
+        heading.focus({preventScroll:false});
+      }else view?.scrollIntoView({behavior:'smooth',block:'start'});
+    }else{
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  }
+  document.querySelectorAll('.page-nav [data-page]').forEach(link=>{
+    link.addEventListener('click',e=>{
+      e.preventDefault();
+      setAppPage(link.dataset.page,{updateHash:true,focus:true});
+    });
+  });
+  document.querySelectorAll('[data-page-jump]').forEach(link=>{
+    link.addEventListener('click',e=>{
+      e.preventDefault();
+      setAppPage(link.dataset.pageJump,{updateHash:true,focus:true});
+    });
+  });
+  window.addEventListener('hashchange',()=>{
+    const raw=location.hash.replace('#','');
+    if(pageIds.includes(raw)||['escala','visao','apoios de linha'].includes(raw))setAppPage(normalizePage(raw),{updateHash:false,focus:false});
+  });
+  let initialPage=location.hash.replace('#','');
+  if(!pageIds.includes(initialPage)&&!['escala','visao','apoios de linha'].includes(initialPage)){
+    try{initialPage=localStorage.getItem('sgro_demo_current_page')||'operacao'}catch{initialPage='operacao'}
+  }
+  setAppPage(normalizePage(initialPage),{updateHash:true,focus:false});
+
+  // Avoid unsafe HTML and accidental name collisions in the core's legacy text templates.
+  const personPattern=/^[\p{L}\p{N} _.-]{1,60}$/u;
+  const processPattern=/^[\p{L}\p{N} _.-]{1,24}$/u;
+  $x('#personForm').addEventListener('submit',e=>{
+    const name=$x('#personName').value.trim();
+    const old=$x('#oldName').value;
+    if(!personPattern.test(name)||people.some(p=>p.name===name&&p.name!==old)){
+      e.preventDefault();e.stopImmediatePropagation();
+      notice('Informe um nome único, sem caracteres HTML (até 60 caracteres).','bad');return;
+    }
+  },true);
+  $x('#restrictionForm').addEventListener('submit',e=>{
+    const note=$x('#restrictionNote').value;
+    if(note.length>120||/[<>]/.test(note)){
+      e.preventDefault();e.stopImmediatePropagation();
+      notice('Use apenas observações operacionais curtas; não informe diagnósticos ou marcação HTML.','bad');
+    }
+  },true);
+  const coreAddProcess=addProcess;
+  addProcess=function(){
+    const name=$x('#newProcessName').value.trim();
+    if(!processPattern.test(name)){notice('Nome do processo inválido: use letras, números, espaços, ponto, hífen ou sublinhado (até 24 caracteres).','bad');return}
+    coreAddProcess();
+  };
+  $x('#addProcessBtn').onclick=()=>addProcess();
+  $x('#historyPrev').onclick=()=>previewMove(-1);
+  $x('#historyNext').onclick=()=>previewMove(1);
+  if($x('#historyReset'))$x('#historyReset').onclick=clearCurrentSchedule;
+  if($x('#historyRestore'))$x('#historyRestore').onclick=restoreSelected;
+  $x('#confirmStage').onclick=confirmStage;
+  $x('#unlockStage').onclick=unlockStage;
+  
+  /* ===== SGRO 3.6.1 — relatórios simplificados ===== */
+  function latestSnapshotFor(date){
+    const arr=DATA.history[date]||[];
+    return arr.length?arr[arr.length-1]:null;
+  }
+  function procOfSnap(snap,name,s){
+    const st=(snap?.stages||[])[s]||{};
+    for(const [proc,person] of Object.entries(st)) if(person===name) return proc;
+    return null;
+  }
+  function visiblePeopleForReports(){
+    return people.filter(p=>p.role!=="support" && !p.name.startsWith("__"));
+  }
+  function seqForPersonFromSnap(snap,name){
+    return STAGES.map((_,s)=>procOfSnap(snap,name,s)).filter(Boolean);
+  }
+  function seqForPersonCurrent(name){
+    return STAGES.map((_,s)=>procOf(name,s)).filter(Boolean);
+  }
+  function repetitionCountFromSeq(seq){
+    let reps=0;
+    for(let i=1;i<seq.length;i++) if(seq[i]===seq[i-1]) reps++;
+    return reps;
+  }
+  function currentSimpleRows(){
+    return visiblePeopleForReports().map(person=>{
+      const seq=seqForPersonCurrent(person.name);
+      const distinct=[...new Set(seq)];
+      const mapping=seq.map((proc,i)=>({letter:'ABCD'[i],process:proc}));
+      return {person,seq,distinct,mapping,count:distinct.length};
+    }).filter(r=>r.seq.length);
+  }
+  function renderVarietyBarsSimple(){
+    const rows=currentSimpleRows();
+    const chart=$x('#varietyBarChart');
+    const details=$x('#varietyDetails');
+    const summary=$x('#varietySummary');
+    if(summary){
+      const used=rows.filter(r=>r.seq.length).length;
+      const avg=rows.length?(rows.reduce((a,r)=>a+r.count,0)/rows.length):0;
+      summary.innerHTML=`
+        <div class="variety-kpi"><span>Pessoas analisadas</span><b>${used}</b></div>
+        <div class="variety-kpi"><span>Média de processos diferentes</span><b>${avg.toFixed(1)}</b></div>
+        <div class="variety-kpi"><span>Leitura</span><small>A, B, C e D representam os 4 horários do dia.</small></div>`;
+    }
+    if(!rows.length){
+      if(chart)chart.innerHTML='<p class="muted">Gere uma escala para visualizar a análise.</p>';
+      if(details)details.innerHTML='';
+      return;
+    }
+    const cols=rows.length;
+    const cellW=60, cellH=34, top=30, left=36, bottom=56, width=Math.max(640,left+cols*cellW+10), height=225;
+    let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Etapas A B C D por pessoa">`;
+    ['D','C','B','A'].forEach((letter,rowIdx)=>{
+      const y=top+rowIdx*cellH;
+      svg+=`<text x="${left-12}" y="${y+22}" text-anchor="end" class="grid-step-label">${letter}</text>`;
+      svg+=`<line x1="${left}" y1="${y+cellH}" x2="${width-12}" y2="${y+cellH}" class="grid-line"/>`;
+    });
+    rows.forEach((r,i)=>{
+      const x=left+i*cellW;
+      ['A','B','C','D'].forEach((letter,j)=>{
+        const y=top+(3-j)*cellH;
+        const active = r.mapping.some(m=>m.letter===letter);
+        svg+=`<rect x="${x}" y="${y}" width="42" height="28" rx="6" class="${active?'step-box step-box-active':'step-box'}"></rect>`;
+        svg+=`<text x="${x+21}" y="${y+19}" text-anchor="middle" class="${active?'step-box-t step-box-t-active':'step-box-t'}">${letter}</text>`;
+      });
+      svg+=`<text x="${x+21}" y="${height-22}" text-anchor="middle" class="bar-axis-label">${H(r.person.name)}</text>`;
+    });
+    svg+='</svg>';
+    if(chart) chart.innerHTML=svg;
+
+    if(details){
+      details.innerHTML=rows.map(r=>`
+        <div class="simple-seq-card">
+          <h4>${H(r.person.name)}</h4>
+          <div class="simple-seq-list">
+            ${r.mapping.map(m=>`<span><b>${m.letter}</b> — Processo ${H(m.process)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+  function datesInCurrentWeek(base){
+    const b=new Date(base+'T12:00:00');
+    const day=(b.getDay()+6)%7; b.setDate(b.getDate()-day);
+    const arr=[];
+    for(let i=0;i<7;i++){ const d=new Date(b); d.setDate(b.getDate()+i); arr.push(d.toISOString().slice(0,10));}
+    return arr;
+  }
+  function datesInCurrentMonth(base){
+    const b=new Date(base+'T12:00:00');
+    const y=b.getFullYear(), m=b.getMonth();
+    const days=new Date(y,m+1,0).getDate();
+    const arr=[];
+    for(let i=1;i<=days;i++){ const d=new Date(y,m,i,12); arr.push(d.toISOString().slice(0,10));}
+    return arr;
+  }
+  function repetitionRowsForDates(dates){
+    const persons=visiblePeopleForReports();
+    return persons.map(person=>{
+      let repeats=0, days=0;
+      dates.forEach(date=>{
+        const snap=latestSnapshotFor(date);
+        if(!snap) return;
+        const seq=seqForPersonFromSnap(snap, person.name);
+        if(!seq.length) return;
+        days++;
+        repeats += repetitionCountFromSeq(seq);
+      });
+      return {name:person.name,repeats,days};
+    }).filter(r=>r.days>0).sort((a,b)=>b.repeats-a.repeats || b.days-a.days || a.name.localeCompare(b.name));
+  }
+  function renderRepetitionTablesSimple(){
+    const weekRows=repetitionRowsForDates(datesInCurrentWeek(key));
+    const monthRows=repetitionRowsForDates(datesInCurrentMonth(key));
+    const make=(rows)=>`<thead><tr><th>Pessoa</th><th>Repetições</th><th>Dias analisados</th></tr></thead><tbody>${
+      rows.map(r=>`<tr><td><b>${H(r.name)}</b></td><td class="${r.repeats?'num-bad':'num-ok'}">${r.repeats}</td><td>${r.days}</td></tr>`).join('')
+    }</tbody>`;
+    if($x('#weeklyRepeatTable'))$x('#weeklyRepeatTable').innerHTML=make(weekRows);
+    if($x('#monthlyRepeatTable'))$x('#monthlyRepeatTable').innerHTML=make(monthRows);
+  }
+  function periodGroups(mode){
+    const base=new Date(key+'T12:00:00');
+    const groups=[];
+    if(mode==='day'){
+      for(let i=6;i>=0;i--){
+        const d=new Date(base); d.setDate(base.getDate()-i);
+        const ds=d.toISOString().slice(0,10);
+        groups.push({label:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}), dates:[ds]});
+      }
+    }else if(mode==='week'){
+      const monday=(d)=>{const x=new Date(d); const wd=(x.getDay()+6)%7; x.setDate(x.getDate()-wd); x.setHours(12,0,0,0); return x;}
+      const cur=monday(base);
+      for(let i=7;i>=0;i--){
+        const start=new Date(cur); start.setDate(cur.getDate()-i*7);
+        const dates=[]; for(let j=0;j<7;j++){ const d=new Date(start); d.setDate(start.getDate()+j); dates.push(d.toISOString().slice(0,10));}
+        groups.push({label:start.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}), dates});
+      }
+    }else if(mode==='month'){
+      for(let i=11;i>=0;i--){
+        const start=new Date(base.getFullYear(), base.getMonth()-i, 1, 12);
+        const days=new Date(start.getFullYear(), start.getMonth()+1, 0).getDate();
+        const dates=[]; for(let j=1;j<=days;j++){ dates.push(new Date(start.getFullYear(), start.getMonth(), j, 12).toISOString().slice(0,10)); }
+        groups.push({label:start.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}), dates});
+      }
+    }else{
+      for(let i=4;i>=0;i--){
+        const y=base.getFullYear()-i;
+        const dates=[];
+        for(let m=0;m<12;m++){
+          const days=new Date(y,m+1,0).getDate();
+          for(let j=1;j<=days;j++) dates.push(new Date(y,m,j,12).toISOString().slice(0,10));
+        }
+        groups.push({label:String(y), dates});
+      }
+    }
+    return groups;
+  }
+  function aggregateTrendSimple(){
+    const person=visiblePeopleForReports().find(p=>p.name===($x('#analysisPerson')?.value)) || visiblePeopleForReports()[0];
+    if($x('#analysisPerson') && !$x('#analysisPerson').options.length){
+      $x('#analysisPerson').innerHTML=visiblePeopleForReports().map(p=>`<option value="${H(p.name)}">${H(p.name)}</option>`).join('');
+    }
+    if(!person){ if($x('#aggregateChart'))$x('#aggregateChart').innerHTML=''; return; }
+    if($x('#analysisPerson').value!==person.name) $x('#analysisPerson').value=person.name;
+    const mode=$x('#aggregateMode')?.value || 'week';
+    const groups=periodGroups(mode);
+    const series=groups.map(g=>{
+      let total=0, days=0;
+      g.dates.forEach(date=>{
+        const snap=latestSnapshotFor(date);
+        if(!snap) return;
+        const seq=seqForPersonFromSnap(snap, person.name);
+        if(!seq.length) return;
+        days++;
+        total += repetitionCountFromSeq(seq);
+      });
+      return {label:g.label, value:total, days};
+    });
+    const max=Math.max(1,...series.map(s=>s.value));
+    const W=Math.max(680, series.length*62), Hh=210, L=38, R=14, T=16, B=40;
+    const barW=(W-L-R)/series.length*0.55;
+    const slot=(W-L-R)/series.length;
+    const y=v=>T+(max-v)*(Hh-T-B)/max;
+    let svg=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Tendência de repetições">`;
+    for(let i=0;i<=4;i++){
+      const val=max*(i/4), yy=y(val);
+      svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="grid-line"></line>`;
+      svg+=`<text x="${L-6}" y="${yy+4}" text-anchor="end" class="chart-y-label">${val.toFixed(0)}</text>`;
+    }
+    series.forEach((s,i)=>{
+      const x=L+i*slot+(slot-barW)/2, yy=y(s.value), h=(Hh-B)-yy;
+      svg+=`<rect x="${x}" y="${yy}" width="${barW}" height="${h}" rx="6" class="trend-bar"></rect>`;
+      svg+=`<text x="${x+barW/2}" y="${yy-6}" text-anchor="middle" class="trend-value">${s.value}</text>`;
+      svg+=`<text x="${x+barW/2}" y="${Hh-10}" text-anchor="middle" class="chart-x-label">${H(s.label)}</text>`;
+    });
+    svg+='</svg>';
+    if($x('#aggregateChart'))$x('#aggregateChart').innerHTML=svg;
+  }
+  function patchDiagnosticsText(){
+    const box=$x('#diagnostics'); if(!box) return;
+    box.querySelectorAll('.diag,.notice,.alert,.warning,div,p').forEach(el=>{
+      if(el.children.length===0){
+        el.innerHTML = el.innerHTML
+          .replace(/:\s*(\d+[A-Z]?)\s+nos\s+/g, ': Processo $1 nos ')
+          .replace(/:\s*(\d+[A-Z]?)\s+em\s+/g, ': Processo $1 em ');
+      }
+    });
+  }
+  function printVarietyChartOnly(){
+    beginPrint('Análise do rodízio — gráfico de variedade', `Data ${H(key)}`, $x('#varietyBarChart').innerHTML);
+  }
+  function printAnalyticsSimple(){
+    beginPrint('Análise do rodízio — variedade por pessoa', `Data ${H(key)}`, `
+      <div>${$x('#varietySummary').innerHTML}</div>
+      <div>${$x('#varietyBarChart').innerHTML}</div>
+      <div>${$x('#varietyDetails').innerHTML}</div>
+    `);
+  }
+  function printTrendSimple(){
+    const modeMap={day:'Diário',week:'Semanal',month:'Mensal',year:'Anual'};
+    beginPrint('Tendência histórica de repetições',
+      `Pessoa: ${H($x('#analysisPerson')?.value||'')} • Visão: ${modeMap[$x('#aggregateMode')?.value||'week']} • referência ${H(key)}`,
+      $x('#aggregateChart').innerHTML);
+  }
+  function printWeeklySimple(){
+    beginPrint('Repetições — semana atual', `Referência ${H(key)} • Repetição = mesmo processo em horários consecutivos`, $x('#weeklyRepeatTable').outerHTML);
+  }
+  function printMonthlySimple(){
+    beginPrint('Repetições — mês atual', `Referência ${H(key)} • Repetição = mesmo processo em horários consecutivos`, $x('#monthlyRepeatTable').outerHTML);
+  }
+
+  // Override render after existing render
+  const __render361 = render;
+  render = function(){
+    __render361();
+    renderVarietyBarsSimple();
+    renderRepetitionTablesSimple();
+    aggregateTrendSimple();
+    patchDiagnosticsText();
+  };
+
+  if($x('#analysisPerson'))$x('#analysisPerson').onchange=aggregateTrendSimple;
+  if($x('#aggregateMode'))$x('#aggregateMode').onchange=aggregateTrendSimple;
+  if($x('#printAnalytics'))$x('#printAnalytics').onclick=printAnalyticsSimple;
+  if($x('#printVarietyChart'))$x('#printVarietyChart').onclick=printVarietyChartOnly;
+  if($x('#printTrend'))$x('#printTrend').onclick=printTrendSimple;
+  if($x('#printWeekly'))$x('#printWeekly').onclick=printWeeklySimple;
+  if($x('#printMonthly'))$x('#printMonthly').onclick=printMonthlySimple;
+
+  if($x('#clearSchedule'))$x('#clearSchedule').onclick=clearCurrentSchedule;
+captureSchedule('Escala existente');
+  render();
+  // Non-invasive testing access for offline verification (no external access).
+  window.__rodizioQA={history:()=>copy(DATA.history),workload:()=>copy(DATA.workload),printSchedule,captureSchedule,restoreSelected};
+})();
+
+</script>
+<dialog class="borrow-dialog" id="borrowDlg"><form id="borrowForm"><h3>Emprestar pessoa</h3><p class="muted">A pessoa ficará disponível somente no horário escolhido.</p><label>Nome</label><input id="borrowName" placeholder="Nome da pessoa" required="True" type="text"/><label>Horário</label><select id="borrowStage" required="True"></select><label>Processos que sabe fazer</label><div class="checks" id="borrowSkills"></div><label>Origem / observação (opcional)</label><input id="borrowNote" placeholder="Ex.: outra linha" type="text"/><div class="dlg"><button class="light" id="cancelBorrow" onclick="const d=this.closest('dialog'); if(d) d.close(); return false;" type="button">Cancelar</button><button type="submit">Adicionar por 1 horário</button></div></form></dialog></body></html>
